@@ -1,10 +1,19 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>HANBELL 現場改善知識庫</title>
+<!doctype html><html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>HANBELL 現場改善知識庫</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 32%,white,#e7f3ff 58%,#c3dfff);color:#102e6d;font-family:"Microsoft JhengHei",sans-serif;min-height:100vh}header,nav,article,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#ffffffbf;padding:14px 4%;border-bottom:1px solid #bdd6f4}header b{color:#145ac5;font:bold italic 22px Arial;letter-spacing:1px}header strong{border-left:1px solid #bed2ec;padding-left:14px}small,footer{color:#47628a;font-size:14px}header small{margin-left:auto}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #bcd6fa;border-radius:10px;padding:10px;cursor:pointer;max-width:100%}button:hover{box-shadow:0 5px 16px #1264dc30;transform:translateY(-2px);border-color:#2482ff}button{transition:.18s;font-weight:bold}main{max-width:1160px;margin:auto;text-align:center;padding:0 20px}h1{font-size:clamp(22px,3vw,38px);letter-spacing:2px;margin:24px 0 18px;color:#102b69}h1:before,h1:after{content:"///";color:#71afff;margin:0 1.5%;font:bold italic .7em Arial}.level,.blue{background:linear-gradient(115deg,#123c9e,#1979df);color:white;border:1px solid white}.level{width:44%;font-size:21px;box-shadow:0 7px 18px #164b9830;letter-spacing:2px}.level:last-child{width:87%;background:linear-gradient(#458ee7,#1548a4)}.level b{font:900 26px Arial;margin-right:15px}.map{display:grid;grid-template-columns:27% 46% 27%;align-items:center;padding:14px 0;position:relative}.map:before{content:'';position:absolute;inset:-5% 21%;border:2px solid #b5d6fb;border-radius:50%;z-index:-1}.side{display:grid;gap:15px}.tile{position:relative;display:flex;align-items:center;text-align:left;gap:14px;padding:14px 8%;border:2px solid white;background:linear-gradient(135deg,#fff,#eaf3ff);box-shadow:0 5px 0 #accbf875,0 9px 22px #2962b412;border-radius:18px;font-size:21px}.tile small{display:block;font-weight:400;margin-top:4px}.tile svg{width:25%;max-width:60px;filter:drop-shadow(1px 4px 3px #195db535)}i{position:absolute;right:-16px;background:linear-gradient(#68b6ff,#124dcc);color:white;border:2px solid white;border-radius:50%;font:bold 15px/32px Arial;width:36px;text-align:center}.right i{left:-16px}.right button{padding-left:12%}.temple{width:94%;margin:auto}footer{text-align:center;margin:20px auto;padding:0 15px}dialog{color:inherit;border:1px solid #bedafd;border-radius:20px;width:min(700px,95%);padding:24px}dialog::backdrop{background:#0d295583;backdrop-filter:blur(4px)}nav{justify-content:space-between}h2{margin:0}h3{background:#edf5ff;padding:10px;color:#1955ac;font-size:16px}article{padding:10px;border-bottom:1px solid #dfeafa}article span{flex:1;overflow-wrap:anywhere}section{background:#f1f7ff;padding:14px;margin:15px 0}section p{margin:0;font-size:14px}#status{color:#175db6}
 @media(max-width:850px){.tile{font-size:17px;gap:5px;padding:12px 7%}.tile small{font-size:12px}.map{grid-template-columns:30% 40% 30%}.level{width:70%}}
 @media(max-width:670px){.map{grid-template-columns:1fr 1fr;gap:9px}.temple{grid-row:1;grid-column:1/3;width:60%}.tile,.right button{padding:12px 3px;font-size:16px;justify-content:center}.tile svg{display:none}.tile small{font-size:11px}i{position:static;width:26px;font-size:12px;line-height:22px}.level,.level:last-child{width:100%;font-size:16px}main{padding:0 10px}header{justify-content:center}header small{margin:0}h1{letter-spacing:0}dialog{padding:14px}}
 </style></head><body>
-<header><b>HANBELL</b><strong>現場改善知識庫</strong><small id=mode>閱覽版</small></header>
+<header><b>HANBELL</b><strong>現場改善知識庫</strong><small id=mode>閱覽版</small><button id=refresh hidden onclick="refresh()">重新整理</button><button id=logout hidden onclick="logout()">登出</button><button id=adminBtn onclick="openLogin(true)">管理版</button></header>
+<div style="text-align:center;padding:12px 5px 0"><small id=notice role=status>教材存於 GitHub 私人專案，請使用獲授權帳號開啟。</small> </div>
+<dialog id=portal><nav><h2>現場改善知識庫</h2><button onclick="$('portal').close()">關閉 ×</button></nav><p>選擇使用方式</p><section><button class=blue onclick="$('portal').close();location.hash='reader';">閱覽版 · 開啟教材</button><button onclick="$('portal').close();location.hash='admin'">管理版 · 匯入與同步</button></section></dialog>
+<dialog id=auth><nav><h2>連線 GitHub</h2><button onclick="$('auth').close()">關閉 ×</button></nav>
+<form id=access autocomplete=off><p>限專案擁有者 samliang0729-alt 操作。</p>
+<p>選擇「Only select repositories」，只授權 samliang0729-alt/6S-TPM-TOC。Contents 設為 Read and write。</p>
+<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">建立 GitHub 細粒度權杖 ↗</a>
+<p><input style="width:100%" id=key type=password autocomplete=off placeholder="github_pat_…" required></p>
+<small>權杖僅在本頁記憶體內使用，登出或重新載入即清除。請勿在對話中提供權杖。</small><p id=error role=alert></p><button class=blue>連線</button></form></dialog>
+
 <main><h1>TPM 全面生產管理八大分科會</h1>
 <button class=level onclick="browse(0)"><b>TOC</b>限制理論</button>
 <div class=map><div class=side id=left></div>
@@ -34,7 +43,11 @@ $('hint').textContent=manage?'點選主題匯入檔案，完成後請儲存管�
 $('mode').textContent=(manage?'管理版':'閱覽版')+'　｜　'+db.length+' 份檔案'
 for(let id of ['left','right'])$(id).innerHTML=''
 icons.forEach((path,k)=>$(k<4?'left':'right').innerHTML+='<button class=tile onclick="browse('+(k+1)+')"><svg viewBox="0 0 56 56"><path d="'+path+'" fill="#c8e5ff" stroke="#246ed6" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>'+topics[k+1]+'<small>'+desc[k]+'</small></span><i>0'+(k+1)+'</i></button>')}
-function browse(i){
+function browse(i){if(!editing){
+let p=$('panel');p.innerHTML='<nav><h2>'+topics[i]+'</h2><button onclick="this.closest(&quot;dialog&quot;).close()">關閉 ×</button></nav><p>使用已獲授權的 GitHub 帳號登入，在分類目錄選擇檔案。只有 README.md 代表尚無教材。</p>'
+types.forEach((type,t)=>{let a=document.createElement('a');a.href='https://github.com/samliang0729-alt/6S-TPM-TOC/tree/main/'+directory(i,t);a.target='_blank';a.rel='noopener noreferrer';a.style='display:flex;justify-content:space-between;background:#eef5ff;padding:16px;margin:10px 0;border-radius:10px;color:#144da7;text-decoration:none;font-weight:bold';a.textContent=type+'　　開啟檔案 ↗';p.append(a)})
+p.showModal();return}
+if(!loaded){refresh();return}
 current=i;let p=$('panel');p.innerHTML='<nav><h2>'+topics[i]+'</h2><button onclick="this.closest(&quot;dialog&quot;).close()">關閉 ×</button></nav>'
 if(manage)manage(p)
 types.forEach((type,t)=>{let rows=db.filter(x=>x.i===i&&x.t===t);p.insertAdjacentHTML('beforeend','<h3>'+type+'　·　'+rows.length+'</h3>')
@@ -42,9 +55,107 @@ if(!rows.length)p.insertAdjacentHTML('beforeend','<small>尚無檔案</small>')
 rows.forEach(x=>{let r=document.createElement('article');r.innerHTML='<span></span><button class=blue>開啟檔案</button>';r.firstChild.textContent=x.name;r.lastChild.onclick=()=>view(x);if(manage)manage(r,x);p.append(r)})})
 p.insertAdjacentHTML('beforeend','<p><small>PDF 和圖片可在新分頁檢視。Office 等檔案將交由瀏覽器下載，再以對應程式開啟。</small></p>')
 if(!p.open)p.showModal()}
-function view(x){
-let mime=({pdf:'application/pdf',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',txt:'text/plain'})[x.name.split('.').pop().toLowerCase()]
-let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([Uint8Array.from(atob(x.bytes),c=>c.charCodeAt(0))],{type:mime||'application/octet-stream'}));if(mime){a.target='_blank';a.rel='noopener'}else a.download=x.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),120000)}
-home()
-</script>
-</body></html>
+const root='https://api.github.com/repos/samliang0729-alt/6S-TPM-TOC/',folder='materials/',isPublic=false
+let token='',busy=false,selected=0,editing=false,loaded=false
+function status(s){$('notice').textContent=s;if($('status'))$('status').textContent=s}
+async function api(path,method='GET',body,raw=false){
+const headers={Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'}
+if(token)headers.Authorization='Bearer '+token
+if(body)headers['Content-Type']='application/json'
+const r=await fetch(path==='identity'?'https://api.github.com/user':root+path,{method,headers,body:body&&JSON.stringify(body),cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'})
+if(!r.ok)throw Error(({401:'授權失效，請重新連線',403:'權限不足或 API 額度已用完',404:'找不到目錄或沒有專案權限',409:'版本已變動，請重新整理後再試',422:'檔案已變動或格式不符，請重新整理'})[r.status]||'GitHub 回應 '+r.status)
+return raw?r.blob():r.json()
+}
+function draw(){$('adminBtn').hidden=editing;if($('read'))$('read').hidden=!!token;
+home();$('mode').textContent=(editing?'管理版':'閱覽版')+(editing?' ｜ '+(loaded?db.length+' 份檔案':'尚未連線'):' ｜ GitHub 驗證')
+$('hint').textContent=editing?'點選主題與分類即可匯入。變更會自動同步至 GitHub。':'選擇主題查看教材、表單和案例。'
+$('logout').hidden=!token;$('refresh').hidden=!loaded
+}
+function directory(i,t){return folder+String(i).padStart(2,'0')+'-'+topics[i]+'/'+(t+1)+'-'+types[t]}
+function list(rows){
+return rows.flatMap(r=>{
+const m=/^materials\/0([0-9])-[^/]+\/([1-4])-[^/]+\/([^/]+)$/u.exec(r.path)
+return r.type==='blob'&&m&&safeName(m[3])&&r.path===directory(+m[1],+m[2]-1)+'/'+m[3]?[{i:+m[1],t:+m[2]-1,name:m[3],sha:r.sha}]:[]
+})
+}
+async function refresh(silent=false){
+if(busy||(!token&&!isPublic))return
+busy=true
+try{
+if(!silent)status('正在讀取 GitHub 目錄…')
+const tree=await api('git/trees/main?recursive=1'),rows=tree.tree
+if(tree.truncated)throw Error('目錄達 API 列出上限，請聯絡管理者')
+db.splice(0,db.length,...list(rows));loaded=true;draw()
+if($('panel').open)browse(current)
+status('已同步 · '+new Date().toLocaleTimeString())
+}catch(e){status('同步失敗，請重試。'+e.message)}finally{busy=false}
+}
+function logout(){if(busy)return;location.hash='reader';token='';editing=loaded=false;manage=null;db.length=0;$('panel').close();draw();status('已登出');if(isPublic)refresh()}
+async function connect(){
+if(busy)return
+let secret=$('key').value.trim();$('key').value=''
+if(!secret.startsWith('github_pat_'))return $('error').textContent='請使用 GitHub 細粒度權杖。'
+busy=true;token=secret;$('error').textContent='確認 GitHub 權限中…'
+try{
+let repo=await api('identity')
+if(repo.id!==279913758)throw Error('此帳號沒有寫入權限')
+editing=true;manage=editing?controls:null
+$('auth').close();loaded=false;db.length=0;draw()
+}catch(e){token='';editing=false;manage=null;db.length=0;loaded=false;draw();$('error').textContent=e.message;return}finally{busy=false}
+await refresh()
+}
+function openLogin(edit){if(busy)return;if(editing){alert('已在管理模式。');return;}$('error').textContent='';$('auth').showModal()}
+function safeName(name){return /^[^/\\\x00-\x1f]+\.(pdf|docx?|xlsx?|pptx?|jpg|png|jpeg|webp|gif|txt|csv)$/i.test(name)}
+function filePath(i,t,name){return 'contents/'+directory(i,t).split('/').map(encodeURIComponent).join('/')+'/'+encodeURIComponent(name)}
+function encodeFile(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=()=>reject(Error('檔案讀取失敗'));r.readAsDataURL(file)})}
+async function change(i,t,files,remove=null){
+if(busy||!editing||!loaded||!token)return
+busy=true;let done=0
+try{
+for(const f of files){
+const name=f.name,old=db.find(x=>x.i===i&&x.t===t&&x.name===name)
+if(!remove&&(!safeName(name)||!f.size||f.size>100*1024*1024))throw Error('不支援的格式、空檔或超過 100 MiB')
+if(old&&!confirm((remove?'從線上移除':'取代線上檔案')+'「'+name+'」？Git 歷史仍會保留舊版。'))continue
+status('同步中 '+(done+1)+' / '+files.length+'　'+name)
+const body={branch:'main',message:(remove?'移除':'匯入')+' '+topics[i]+' / '+types[t]+' / '+name,sha:old?.sha}
+if(!remove)body.content=await encodeFile(f)
+const result=await api(filePath(i,t,name),remove?'DELETE':'PUT',body)
+if(old)db.splice(db.indexOf(old),1)
+if(!remove)db.push({i,t,name,sha:result.content.sha})
+done++
+}
+status('同步完成，共更新 '+done+' 份檔案。')
+}catch(e){status('已完成 '+done+' 份，後續同步中止。'+e.message+'。請重新整理確認。')}
+finally{busy=false;draw();if($('panel').open)browse(current)}
+}
+function controls(el,x){
+if(x){let b=document.createElement('button');b.textContent='移除';b.onclick=()=>change(x.i,x.t,[x],x);el.append(b);return}
+el.insertAdjacentHTML('beforeend','<section><select id=category>'+types.map(t=>'<option>'+t+'</option>').join('')+'</select><input type=file multiple hidden id=files><button class=blue id=choose>＋ 匯入並同步</button><p>PDF、Office、圖片、TXT、CSV　｜　私人專案，限授權人員讀取。</p><p id=status></p></section>')
+$('status').textContent=$('notice').textContent;$('category').selectedIndex=selected;$('category').onchange=e=>selected=e.target.selectedIndex
+$('choose').onclick=()=>{if(!busy)$('files').click()}
+$('files').onchange=e=>change(current,selected,Array.from(e.target.files))
+}
+async function view(x){
+let m=({pdf:'application/pdf',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',txt:'text/plain'})[x.name.split('.').pop().toLowerCase()]
+let w=m?window.open('about:blank','_blank'):null
+if(w){w.opener=null;w.document.body.textContent='正在讀取檔案…'}
+try{
+let file=await api('git/blobs/'+x.sha,'GET',undefined,true)
+let url=URL.createObjectURL(new Blob([file],{type:m||'application/octet-stream'}))
+if(w)w.location.replace(url)
+else{let a=document.createElement('a');a.href=url;a.download=x.name;a.click()}
+setTimeout(()=>URL.revokeObjectURL(url),120000)
+}catch(e){if(w)w.close();alert(e.message)}
+}
+$('access').onsubmit=e=>{e.preventDefault();connect()}
+$('auth').onclose=()=>{$('key').value=''}
+function route(){
+if(location.hash==='#admin'&&!editing)openLogin(true)
+else if(location.hash==='#portal')$('portal').showModal()
+}
+window.addEventListener('hashchange',route)
+window.addEventListener('beforeunload',e=>{if(busy&&editing){e.preventDefault();e.returnValue=''}})
+window.addEventListener('focus',()=>{if(loaded&&editing&&!$('panel').open&&!$('auth').open)refresh(true)})
+setInterval(()=>{if(loaded&&editing&&!$('panel').open&&!document.hidden&&!$('auth').open)refresh(true)},isPublic?120000:60000)
+draw();route();if(isPublic)refresh()
+</script></body></html>
