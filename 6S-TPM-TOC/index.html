@@ -36,7 +36,7 @@
 <footer id=hint></footer><dialog id=panel></dialog>
 <script id=records type=application/json>[]</script>
 <script>
-const $=id=>document.getElementById(id),db=JSON.parse($('records').textContent),topics=['TOC 限制理論','自主保全','計畫保養','個別改善','品質保養','初期管理','教育訓練','間接效率','安全環境','6S 現場管理'],types=['基礎教材','使用相關表單','案例分享','其他資料'],desc=['七步驟管理','預防設備故障','消除製程損失','維持品質條件','新設備導入','培育專業技能','優化間接作業','安全與環境管理']
+const $=id=>document.getElementById(id),db=JSON.parse($('records').textContent),topics=['TOC 限制理論','自主保全','計畫保全','個別改善','品質保養','初期管理','教育訓練','間接效率','安全環境','6S 現場管理'],types=['基礎教材','使用相關表單','案例分享','其他資料'],desc=['七步驟管理','三步驟管理','消除製程損失','維持品質條件','新設備導入','培育專業技能','優化間接作業','安全與環境管理']
 const icons=['M6 43L26 23Q22 5 40 6L32 15 39 22 48 14Q49 32 32 30L13 50Z','M6 11H46V46H6Z M6 21H46M16 6V15M36 6V15 M40 27A12 12 0 1 0 40.1 27 M40 32V39L45 42','M6 46H48M10 40V32H16V40ZM24 40V25H30V40ZM38 40V18H44V40ZM7 23L21 14 27 17 43 5H34M43 5V12','M27 4L47 11Q49 42 27 50Q5 42 7 11Z M17 26L24 33 38 18','M26 46H7V6H39V20M15 16H30M15 24H23 M35 24A10 10 0 1 0 35.1 24 M42 42L50 50','M3 17L27 6 51 17 27 28Z M12 23V36Q27 46 42 36V23M50 17V34','M23 8A21 21 0 1 0 46 31H23Z M30 4V24H50Q48 6 30 4Z','M6 34Q6 11 22 11M32 11Q48 12 48 34M22 25V7H32V25M4 34H50V41H4Z']
 let current=0,manage=null
 function home(){
@@ -44,7 +44,7 @@ $('hint').textContent=manage?'點選主題匯入檔案，完成後請儲存管�
 $('mode').textContent=(manage?'管理版':'閱覽版')+'　｜　'+db.length+' 份檔案'
 for(let id of ['left','right'])$(id).innerHTML=''
 icons.forEach((path,k)=>$(k<4?'left':'right').innerHTML+='<button class=tile onclick="browse('+(k+1)+')"><svg viewBox="0 0 56 56"><path d="'+path+'" fill="#c8e5ff" stroke="#246ed6" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>'+topics[k+1]+'<small>'+desc[k]+'</small></span><i>0'+(k+1)+'</i></button>')}
-const stages=[
+const stageSets={1:[
 ['初期清掃','Initial Cleaning','以設備本體為中心，徹底清除灰塵、油污、切屑與異物。清掃即是點檢。'],
 ['發生源與困難部位對策','Countermeasures for Sources of Contamination & Hard-to-Access Areas','針對初期清掃發現的漏油、飛濺等污染源，以及狹窄死角、高處等清掃困難部位，從源頭改善。'],
 ['制定自主保全暫定基準','Tentative Standards','依前兩步維持設備清潔的經驗，將清掃、給油、鎖緊等項目標準化。'],
@@ -52,26 +52,30 @@ const stages=[
 ['自主點檢','Autonomous Inspection','整合 Step 3 的暫定基準與 Step 4 的總點檢項目，與專業保全部門重新劃分點檢職責。'],
 ['標準化','Standardization','從單台設備擴大到整個作業現場，整合 5S、品質保證（防呆防錯）、換線換模（SMED）、工具與備品定置管理。'],
 ['自主管理的徹底化','Full Autonomous Management','操作員依公司方針與目標，自主分析平均故障間隔時間（MTBF）、故障趨勢等數據，並運用 QC Story 或個別改善手法主導改善活動。']
-]
+],2:[
+['預知保全 CBM','Condition-Based Maintenance','透過感測器或儀器監測設備的振動、溫度、油質與電流，在出現異常徵兆時安排維修。'],
+['改良保全 CM','Corrective Maintenance','針對反覆發生故障的部位，改變設計或材質，提升設備可靠性與易維護性。'],
+['MP 回饋','Maintenance Prevention','在新設備規劃階段，將既有設備的保全經驗、保全需求與新技術納入設計，兼顧可靠度、保養性、經濟性、操作性與安全性，減少保全支出及設備劣化耗損。']
+]}
 let stage=0
-function stepOf(x){return x.i===1?(x.step??1):0}
-function stepLabel(n){return 'Step '+n+'　'+stages[n-1][0]}
+function stepOf(x){return stageSets[x.i]?(x.step??1):0}
+function stepLabel(n){return 'Step '+n+'　'+stageSets[current][n-1][0]}
 function showSteps(p){
 p.insertAdjacentHTML('beforeend','<p>選擇步驟，查看核心做法與四類資料。</p>')
-stages.forEach(([title,en],k)=>{
-const n=k+1,qty=db.filter(x=>x.i===1&&stepOf(x)===n).length
-p.insertAdjacentHTML('beforeend','<button class="stage" onclick="browse(1,'+n+')"><b>Step '+n+'</b><span>'+title+'<small>'+en+'</small></span><em>'+qty+' 份 ›</em></button>')
+stageSets[current].forEach(([title,en],k)=>{
+const n=k+1,qty=db.filter(x=>x.i===current&&stepOf(x)===n).length
+p.insertAdjacentHTML('beforeend','<button class="stage" onclick="browse(current,'+n+')"><b>Step '+n+'</b><span>'+title+'<small>'+en+'</small></span><em>'+qty+' 份 ›</em></button>')
 })
 }
 function browse(i,n=0){
 if(!loaded){refresh();return}
-current=i;stage=i===1?n:0
+current=i;stage=stageSets[i]?n:0
 const p=$('panel');p.scrollTop=0
-p.innerHTML='<nav>'+(stage?'<button onclick="browse(1)">‹ 七步驟</button>':'')+'<h2>'+topics[i]+'</h2><button onclick="this.closest(&quot;dialog&quot;).close()">關閉 ×</button></nav>'
+p.innerHTML='<nav>'+(stage?'<button onclick="browse(current)">‹ '+(i===2?'三步驟':'七步驟')+'</button>':'')+'<h2>'+topics[i]+'</h2><button onclick="this.closest(&quot;dialog&quot;).close()">關閉 ×</button></nav>'
 if(!p.open)p.showModal()
-if(i===1&&!stage){showSteps(p);return}
+if(stageSets[i]&&!stage){showSteps(p);return}
 if(stage){
-const [title,en,core]=stages[stage-1]
+const [title,en,core]=stageSets[current][stage-1]
 p.insertAdjacentHTML('beforeend','<div class="core"><strong>'+stepLabel(stage)+'</strong><small>'+en+'</small><p><b>核心做法</b>　'+core+'</p></div>')
 }
 if(manage)manage(p)
@@ -210,13 +214,13 @@ if(dest&&!confirm("移至 "+stepLabel(dest)+"？"))return
 if(!remove&&!confirm('這批檔案將公開給所有人下載，Git 歷史可能永久保留。確定發布？'))return
 busy=true
 try{
-const next=db.map(x=>x.i===1?{...x,step:stepOf(x)}:x)
+const next=db.map(x=>stageSets[x.i]?{...x,step:stepOf(x)}:x)
 let count=0
 for(const f of files){
 const name=f.name,old=next.find(x=>x.i===i&&x.t===t&&stepOf(x)===origin&&x.name===name)
 if(!remove&&(!safeName(name)||!f.size||f.size>=100*1024*1024))throw Error('格式不符、空檔或達 100 MiB')
 if(dest){
-if(!old||next.some(x=>x.i===1&&x.t===t&&x.name===name&&stepOf(x)===dest))throw Error('目標步驟已有同名檔案或來源已變更')
+if(!old||next.some(x=>x.i===i&&x.t===t&&x.name===name&&stepOf(x)===dest))throw Error('目標步驟已有同名檔案或來源已變更')
 old.step=dest;count++;continue
 }
 if(old&&!confirm((remove?'從公開清單移除':'取代公開檔案')+'「'+name+'」？Git 歷史仍保留舊版。'))continue
@@ -224,7 +228,7 @@ if(old)next.splice(next.indexOf(old),1)
 if(!remove){
 status('正在上傳 '+name)
 const b=await api('git/blobs','POST',{content:await encodeFile(f),encoding:'base64'})
-next.push({i,t,name,sha:b.sha,...(i===1?{step:origin}:{})})}
+next.push({i,t,name,sha:b.sha,...(stageSets[i]?{step:origin}:{})})}
 count++
 }
 if(!count)return
@@ -245,7 +249,7 @@ function controls(el,x){
 if(x){if(stage){
 const move=document.createElement('select');move.setAttribute('aria-label','移動 '+x.name)
 move.add(new Option('移至步驟…',''))
-stages.forEach((_,k)=>{if(k+1!==stage)move.add(new Option(stepLabel(k+1),k+1))})
+stageSets[current].forEach((_,k)=>{if(k+1!==stage)move.add(new Option(stepLabel(k+1),k+1))})
 move.onchange=()=>{const dest=Number(move.value);move.value='';if(dest)change(x.i,x.t,[x],x,dest)}
 el.append(move)}
 let b=document.createElement('button');b.textContent='移除';b.onclick=()=>change(x.i,x.t,[x],x);el.append(b);return}
