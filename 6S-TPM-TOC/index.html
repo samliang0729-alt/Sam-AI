@@ -4,7 +4,7 @@
 @media(max-width:850px){.tile{font-size:17px;gap:5px;padding:12px 7%}.tile small{font-size:12px}.map{grid-template-columns:30% 40% 30%}.level{width:70%}}
 @media(max-width:670px){.map{grid-template-columns:1fr 1fr;gap:9px}.temple{grid-row:1;grid-column:1/3;width:60%}.tile,.right button{padding:12px 3px;font-size:16px;justify-content:center}.tile svg{display:none}.tile small{font-size:11px}i{position:static;width:26px;font-size:12px;line-height:22px}.level,.level:last-child{width:100%;font-size:16px}main{padding:0 10px}header{justify-content:center}header small{margin:0}h1{letter-spacing:0}dialog{padding:14px}}
 </style></head><body>
-<header><b>HANBELL</b><strong>現場改善知識庫</strong><small id=mode>閱覽版</small><button id=refresh hidden onclick="refresh()">重新整理</button><button id=logout hidden onclick="logout()">登出</button><button id=adminBtn onclick="openLogin(true)">管理版</button></header>
+<header><b>HANBELL</b><strong>現場改善知識庫</strong><small id=mode>閱覽版</small><button id=refresh hidden onclick="refresh()">重新整理</button><button id=backReader hidden onclick="logout(false)">回閱覽版</button><button id=logout hidden onclick="logout()">登出並清除授權</button><button id=adminBtn onclick="openLogin(true)">管理版</button></header>
 <div style="text-align:center;padding:12px 5px 0"><small id=notice role=status>正在載入公開檔案…</small> </div>
 <dialog id=portal><nav><h2>現場改善知識庫</h2><button onclick="$('portal').close()">關閉 ×</button></nav><p>選擇使用方式</p><section><button class=blue onclick="$('portal').close();location.hash='reader';">閱覽版 · 開啟教材</button><button onclick="$('portal').close();location.hash='admin'">管理版 · 匯入與同步</button></section></dialog>
 <dialog id=auth><nav><h2>連線 GitHub</h2><button onclick="$('auth').close()">關閉 ×</button></nav>
@@ -12,7 +12,7 @@
 <p>選擇「Only select repositories」，只授權 samliang0729-alt/Sam-AI。Contents 設為 Read and write。此權限涵蓋整個 Sam-AI 專案。匯入的檔案將公開，請勿上傳機密資料。</p>
 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">建立 GitHub 細粒度權杖 ↗</a>
 <p><input style="width:100%" id=key type=password autocomplete=off placeholder="github_pat_…" required></p>
-<small>權杖僅在本頁記憶體內使用，登出或重新載入即清除。請勿在對話中提供權杖。</small><p id=error role=alert></p><button class=blue>連線</button></form></dialog>
+<small><label><input type=checkbox id=remember checked> 在此瀏覽器記住我</label><br>僅限個人裝置。授權會加密保存在此瀏覽器，使用同一瀏覽器設定檔的人也能進入管理版。共用電腦請取消勾選。</small><p id=error role=alert></p><button class=blue>連線</button></form></dialog>
 
 <main><h1>TPM 全面生產管理八大分科會</h1>
 <button class=level onclick="browse(0)"><b>TOC</b>限制理論</button>
@@ -54,24 +54,24 @@ if(!p.open)p.showModal()}
 const root='https://api.github.com/repos/samliang0729-alt/Sam-AI/',folder='6S-TPM-TOC/',isPublic=true
 let token='',busy=false,selected=0,editing=false,loaded=false
 function status(s){$('notice').textContent=s;if($('status'))$('status').textContent=s}
-async function api(path,method='GET',body,raw=false){
+async function api(path,method='GET',body,raw=false,credential=token){
 const headers={Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'}
-if(token)headers.Authorization='Bearer '+token
+if(credential)headers.Authorization='Bearer '+credential
 if(body)headers['Content-Type']='application/json'
 const r=await fetch(path==='identity'?'https://api.github.com/user':root+path,{method,headers,body:body&&JSON.stringify(body),cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'})
-if(!r.ok)throw Error(({401:'授權失效，請重新連線',403:'請確認 Sam-AI 的 Contents 寫入權限與 API 額度',404:'找不到目錄或沒有專案權限',409:'版本已變動，請重新整理後再試',422:'檔案已變動或格式不符，請重新整理'})[r.status]||'GitHub 回應 '+r.status)
+if(!r.ok)throw Object.assign(Error(({401:'授權失效，請重新連線',403:'請確認 Sam-AI 的 Contents 寫入權限與 API 額度',404:'找不到目錄或沒有專案權限',409:'版本已變動，請重新整理後再試',422:'檔案已變動或格式不符，請重新整理'})[r.status]||'GitHub 回應 '+r.status),{code:r.status})
 return raw?r.blob():r.json()
 }
 function draw(){$('adminBtn').hidden=editing;if($('read'))$('read').hidden=!!token;
 home();$('mode').textContent=(editing?'管理版':'閱覽版')+(editing?' ｜ '+(loaded?db.length+' 份檔案':'尚未連線'):' ｜ 公開 · '+db.length+' 份檔案')
 $('hint').textContent=editing?'點選主題與分類即可匯入。匯入即公開，網站更新需等待 GitHub Pages 部署。':'選擇主題查看教材、表單和案例。'
-$('logout').hidden=!token;$('refresh').hidden=!loaded
+$('backReader').hidden=!editing;$('logout').hidden=!token;$('mode').textContent+=editing?(remembering?' · 已記住此裝置':' · 僅本次'):'';$('refresh').hidden=!loaded
 }
 let base
 function asset(x){return 'files/'+x.sha+'.'+x.name.split('.').pop().toLowerCase()}
 function preview(x){return /\.(pdf|jpg|jpeg|png|webp|gif|txt)$/i.test(x.name)}
 async function refresh(silent=false){
-if(busy)return
+if(busy||connecting)return
 busy=true
 try{
 let rows
@@ -89,21 +89,88 @@ if($('panel').open)browse(current)
 status(editing?'已同步 · '+new Date().toLocaleTimeString():'公開閱覽 · 免登入即可開啟或下載')
 }catch(e){status('載入失敗，請重試。'+e.message)}finally{busy=false}
 }
-function logout(){if(busy)return;location.hash='reader';token='';editing=loaded=false;manage=null;db.length=0;$('panel').close();draw();status('已登出');if(isPublic)refresh()}
-async function connect(){
-if(busy){$('error').textContent='請稍候再試';return}
-let secret=$('key').value.trim();$('key').value=''
-if(!secret.startsWith('github_pat_'))return $('error').textContent='請使用 GitHub 細粒度權杖。'
-busy=true;token=secret;$('error').textContent='確認 GitHub 權限中…'
+let remembering=false,connecting=false
+const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('hanbell-tpm-signout'):null
+if(channel)channel.onmessage=()=>{if(editing||connecting)location.reload()}
+function vault(action,value){
+return new Promise((resolve,reject)=>{
+const op=indexedDB.open('hanbell-tpm-admin-v1',1)
+op.onupgradeneeded=()=>op.result.createObjectStore('auth')
+op.onerror=()=>reject(op.error)
+op.onsuccess=()=>{
+const conn=op.result
 try{
-let repo=await api('identity')
-if(repo.id!==279913758)throw Error('此帳號沒有寫入權限')
-editing=true;manage=editing?controls:null
-$('auth').close();loaded=false;db.length=0;draw()
-}catch(e){token='';editing=false;manage=null;db.length=0;loaded=false;draw();$('error').textContent=e.message;return}finally{busy=false}
+const tx=conn.transaction('auth',action==='read'?'readonly':'readwrite'),s=tx.objectStore('auth')
+const req=action==='read'?s.get('owner'):action==='save'?s.put(value,'owner'):s.clear()
+tx.oncomplete=()=>resolve(req.result)
+tx.onabort=()=>reject(tx.error)
+}catch(e){reject(e)}finally{conn.close()}
+}
+})
+}
+async function rememberSecret(secret){
+const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+const iv=crypto.getRandomValues(new Uint8Array(12))
+const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(secret))
+await vault('save',{key,iv,data})
+}
+async function recall(){
+const saved=await vault('read')
+if(!saved)return ''
+return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:saved.iv},saved.key,saved.data))
+}
+async function forget(){
+try{await vault('clear');channel?.postMessage('clear');return true}
+catch{return false}
+}
+async function logout(clear=true){
+if(busy)return status('請等同步完成再操作。')
+token='';editing=loaded=remembering=false;manage=null;db.length=0;$('panel').close()
+location.hash='reader';draw()
+if(clear&&!await forget())alert('無法確認授權已移除，請清除此網站的瀏覽器資料。')
 await refresh()
 }
-function openLogin(edit){if(busy&&editing)return;if(editing){alert('已在管理模式。');return;}$('error').textContent='';$('auth').showModal()}
+function promptLogin(msg=''){
+$('error').textContent=msg
+if(!$('auth').open)$('auth').showModal()
+}
+async function connect(saved=''){
+if(busy||connecting)return promptLogin('請稍候再試。')
+let secret=saved||$('key').value.trim();$('key').value=''
+if(!secret.startsWith('github_pat_'))return promptLogin('請使用 GitHub 細粒度權杖。')
+connecting=busy=true
+$('error').textContent='確認 GitHub 權限中…'
+try{
+const repo=await api('identity','GET',undefined,false,secret)
+if(repo.id!==279913758)throw Error('僅限專案擁有者登入。')
+remembering=!!saved
+if(!saved){
+if($('remember').checked){
+try{await rememberSecret(secret);remembering=true}
+catch{alert('此瀏覽器無法記住授權，本次僅在分頁內使用。')}
+}else if(!await forget())alert('無法確認舊授權已清除，請檢查瀏覽器網站資料。')
+}
+token=secret;editing=true;manage=controls
+$('auth').close();loaded=false;db.length=0;draw()
+}catch(e){
+if(saved&&e.code===401)await forget()
+promptLogin(e.message);return
+}finally{connecting=busy=false}
+await refresh()
+}
+async function openLogin(){
+if(window.top!==window.self)return status("請在獨立分頁開啟管理版。")
+if(editing||connecting)return
+if(location.hash!=='#admin'){location.hash='admin';return}
+if(busy){setTimeout(()=>{if(location.hash==='#admin')openLogin()},200);return}
+connecting=true;status('確認本機授權中…')
+let saved=''
+try{saved=await recall()}catch{connecting=false;promptLogin('無法讀取本機授權，請重新連線。');return}
+connecting=false
+if(location.hash!=='#admin')return
+if(saved)await connect(saved)
+else promptLogin()
+}
 function safeName(name){return /^[^/\\\x00-\x1f]+\.(pdf|docx?|xlsx?|pptx?|jpg|png|jpeg|webp|gif|txt|csv)$/i.test(name)}
 function encodeFile(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=()=>reject(Error('檔案讀取失敗'));r.readAsDataURL(file)})}
 async function change(i,t,files,remove=null){
@@ -163,14 +230,15 @@ setTimeout(()=>URL.revokeObjectURL(url),120000)
 }catch(e){if(w)w.close();alert(e.message)}
 }
 $('access').onsubmit=e=>{e.preventDefault();connect()}
-$('auth').onclose=()=>{$('key').value=''}
+$('auth').onclose=()=>{$('key').value='';if(!editing&&location.hash==='#admin'){location.hash='reader';refresh()}}
 function route(){
-if(location.hash==='#admin'&&!editing)openLogin(true)
+if(editing&&location.hash!=='#admin'&&!busy)logout(false);else if(location.hash==='#admin'&&!editing)openLogin(true)
 else if(location.hash==='#portal')$('portal').showModal()
 }
 window.addEventListener('hashchange',route)
 window.addEventListener('beforeunload',e=>{if(busy&&editing){e.preventDefault();e.returnValue=''}})
 window.addEventListener('focus',()=>{if(loaded&&!$('panel').open&&!$('auth').open)refresh(true)})
 setInterval(()=>{if(loaded&&!$('panel').open&&!document.hidden&&!$('auth').open)refresh(true)},isPublic?120000:60000)
-draw();route();if(isPublic)refresh()
+window.addEventListener('pageshow',e=>{if(e.persisted&&editing)location.reload()})
+draw();route();if(location.hash!=='#admin')refresh()
 </script></body></html>
