@@ -3,6 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 32%,white,#e7f3ff 58%,#c3dfff);color:#102e6d;font-family:"Microsoft JhengHei",sans-serif;min-height:100vh}header,nav,article,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#ffffffbf;padding:14px 4%;border-bottom:1px solid #bdd6f4}header b{color:#145ac5;font:bold italic 22px Arial;letter-spacing:1px}header strong{border-left:1px solid #bed2ec;padding-left:14px}small,footer{color:#47628a;font-size:14px}header small{margin-left:auto}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #bcd6fa;border-radius:10px;padding:10px;cursor:pointer;max-width:100%}button:hover{box-shadow:0 5px 16px #1264dc30;transform:translateY(-2px);border-color:#2482ff}button{transition:.18s;font-weight:bold}main{max-width:1160px;margin:auto;text-align:center;padding:0 20px}h1{font-size:clamp(22px,3vw,38px);letter-spacing:2px;margin:24px 0 18px;color:#102b69}h1:before,h1:after{content:"///";color:#71afff;margin:0 1.5%;font:bold italic .7em Arial}.level,.blue{background:linear-gradient(115deg,#123c9e,#1979df);color:white;border:1px solid white}.level{width:44%;font-size:21px;box-shadow:0 7px 18px #164b9830;letter-spacing:2px}.level:last-child{width:87%;background:linear-gradient(#458ee7,#1548a4)}.level b{font:900 26px Arial;margin-right:15px}.map{display:grid;grid-template-columns:27% 46% 27%;align-items:center;padding:14px 0;position:relative}.map:before{content:'';position:absolute;inset:-5% 21%;border:2px solid #b5d6fb;border-radius:50%;z-index:-1}.side{display:grid;gap:15px}.tile{position:relative;display:flex;align-items:center;text-align:left;gap:14px;padding:14px 8%;border:2px solid white;background:linear-gradient(135deg,#fff,#eaf3ff);box-shadow:0 5px 0 #accbf875,0 9px 22px #2962b412;border-radius:18px;font-size:21px}.tile small{display:block;font-weight:400;margin-top:4px}.tile svg{width:25%;max-width:60px;filter:drop-shadow(1px 4px 3px #195db535)}i{position:absolute;right:-16px;background:linear-gradient(#68b6ff,#124dcc);color:white;border:2px solid white;border-radius:50%;font:bold 15px/32px Arial;width:36px;text-align:center}.right i{left:-16px}.right button{padding-left:12%}.temple{width:94%;margin:auto}footer{text-align:center;margin:20px auto;padding:0 15px}dialog{color:inherit;border:1px solid #bedafd;border-radius:20px;width:min(700px,95%);padding:24px}dialog::backdrop{background:#0d295583;backdrop-filter:blur(4px)}nav{justify-content:space-between}h2{margin:0}h3{background:#edf5ff;padding:10px;color:#1955ac;font-size:16px}article{padding:10px;border-bottom:1px solid #dfeafa}article span{flex:1;overflow-wrap:anywhere}section{background:#f1f7ff;padding:14px;margin:15px 0}section p{margin:0;font-size:14px}#status{color:#175db6}
 @media(max-width:850px){.tile{font-size:17px;gap:5px;padding:12px 7%}.tile small{font-size:12px}.map{grid-template-columns:30% 40% 30%}.level{width:70%}}
 @media(max-width:670px){.map{grid-template-columns:1fr 1fr;gap:9px}.temple{grid-row:1;grid-column:1/3;width:60%}.tile,.right button{padding:12px 3px;font-size:16px;justify-content:center}.tile svg{display:none}.tile small{font-size:11px}i{position:static;width:26px;font-size:12px;line-height:22px}.level,.level:last-child{width:100%;font-size:16px}main{padding:0 10px}header{justify-content:center}header small{margin:0}h1{letter-spacing:0}dialog{padding:14px}}
+.stage{display:grid;width:100%;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;text-align:left;margin:8px 0;padding:12px}.stage b{padding:6px 9px;color:white;background:linear-gradient(120deg,#2054bb,#217be3);border-radius:7px;font-size:14px}.stage small,.core small{display:block;font-size:13px;font-weight:400;margin-top:4px}.stage em{font:14px sans-serif;color:#235a9e}.core{margin-top:14px;padding:16px;background:#eaf4ff;border-left:4px solid #2266cf;border-radius:8px}.core strong{font-size:19px}.core p{margin:10px 0 0;line-height:1.7}h3{display:flex;align-items:center;justify-content:space-between}h3 button{padding:5px 10px;font-size:14px}article select{max-width:140px;font-size:14px}@media(max-width:520px){dialog{padding:12px}.stage{gap:6px;padding:10px 5px}.stage b{padding:5px}.stage small{font-size:11px}article span{flex-basis:100%}}
 </style></head><body>
 <header><b>HANBELL</b><strong>現場改善知識庫</strong><small id=mode>閱覽版</small><button id=refresh hidden onclick="refresh()">重新整理</button><button id=backReader hidden onclick="logout(false)">回閱覽版</button><button id=logout hidden onclick="logout()">登出並清除授權</button><button id=adminBtn onclick="openLogin(true)">管理版</button></header>
 <div style="text-align:center;padding:12px 5px 0"><small id=notice role=status>正在載入公開檔案…</small> </div>
@@ -35,7 +36,7 @@
 <footer id=hint></footer><dialog id=panel></dialog>
 <script id=records type=application/json>[]</script>
 <script>
-const $=id=>document.getElementById(id),db=JSON.parse($('records').textContent),topics=['TOC 限制理論','自主保養','計畫保養','個別改善','品質保養','初期管理','教育訓練','間接效率','安全環境','6S 現場管理'],types=['基礎教材','使用相關表單','案例分享','其他資料'],desc=['設備日常點檢','預防設備故障','消除製程損失','維持品質條件','新設備導入','培育專業技能','優化間接作業','安全與環境管理']
+const $=id=>document.getElementById(id),db=JSON.parse($('records').textContent),topics=['TOC 限制理論','自主保全','計畫保養','個別改善','品質保養','初期管理','教育訓練','間接效率','安全環境','6S 現場管理'],types=['基礎教材','使用相關表單','案例分享','其他資料'],desc=['七步驟管理','預防設備故障','消除製程損失','維持品質條件','新設備導入','培育專業技能','優化間接作業','安全與環境管理']
 const icons=['M6 43L26 23Q22 5 40 6L32 15 39 22 48 14Q49 32 32 30L13 50Z','M6 11H46V46H6Z M6 21H46M16 6V15M36 6V15 M40 27A12 12 0 1 0 40.1 27 M40 32V39L45 42','M6 46H48M10 40V32H16V40ZM24 40V25H30V40ZM38 40V18H44V40ZM7 23L21 14 27 17 43 5H34M43 5V12','M27 4L47 11Q49 42 27 50Q5 42 7 11Z M17 26L24 33 38 18','M26 46H7V6H39V20M15 16H30M15 24H23 M35 24A10 10 0 1 0 35.1 24 M42 42L50 50','M3 17L27 6 51 17 27 28Z M12 23V36Q27 46 42 36V23M50 17V34','M23 8A21 21 0 1 0 46 31H23Z M30 4V24H50Q48 6 30 4Z','M6 34Q6 11 22 11M32 11Q48 12 48 34M22 25V7H32V25M4 34H50V41H4Z']
 let current=0,manage=null
 function home(){
@@ -43,14 +44,43 @@ $('hint').textContent=manage?'點選主題匯入檔案，完成後請儲存管�
 $('mode').textContent=(manage?'管理版':'閱覽版')+'　｜　'+db.length+' 份檔案'
 for(let id of ['left','right'])$(id).innerHTML=''
 icons.forEach((path,k)=>$(k<4?'left':'right').innerHTML+='<button class=tile onclick="browse('+(k+1)+')"><svg viewBox="0 0 56 56"><path d="'+path+'" fill="#c8e5ff" stroke="#246ed6" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>'+topics[k+1]+'<small>'+desc[k]+'</small></span><i>0'+(k+1)+'</i></button>')}
-function browse(i){if(!loaded){refresh();return}
-current=i;let p=$('panel');p.innerHTML='<nav><h2>'+topics[i]+'</h2><button onclick="this.closest(&quot;dialog&quot;).close()">關閉 ×</button></nav>'
+const stages=[
+['初期清掃','Initial Cleaning','以設備本體為中心，徹底清除灰塵、油污、切屑與異物。清掃即是點檢。'],
+['發生源與困難部位對策','Countermeasures for Sources of Contamination & Hard-to-Access Areas','針對初期清掃發現的漏油、飛濺等污染源，以及狹窄死角、高處等清掃困難部位，從源頭改善。'],
+['制定自主保全暫定基準','Tentative Standards','依前兩步維持設備清潔的經驗，將清掃、給油、鎖緊等項目標準化。'],
+['總點檢','General Inspection','依螺栓螺母、潤滑、油壓、氣壓、驅動、電氣、安全等科目進行原理教育，讓操作員了解設備內部結構並學會點檢。'],
+['自主點檢','Autonomous Inspection','整合 Step 3 的暫定基準與 Step 4 的總點檢項目，與專業保全部門重新劃分點檢職責。'],
+['標準化','Standardization','從單台設備擴大到整個作業現場，整合 5S、品質保證（防呆防錯）、換線換模（SMED）、工具與備品定置管理。'],
+['自主管理的徹底化','Full Autonomous Management','操作員依公司方針與目標，自主分析平均故障間隔時間（MTBF）、故障趨勢等數據，並運用 QC Story 或個別改善手法主導改善活動。']
+]
+let stage=0
+function stepOf(x){return x.i===1?(x.step??1):0}
+function stepLabel(n){return 'Step '+n+'　'+stages[n-1][0]}
+function showSteps(p){
+p.insertAdjacentHTML('beforeend','<p>選擇步驟，查看核心做法與四類資料。</p>')
+stages.forEach(([title,en],k)=>{
+const n=k+1,qty=db.filter(x=>x.i===1&&stepOf(x)===n).length
+p.insertAdjacentHTML('beforeend','<button class="stage" onclick="browse(1,'+n+')"><b>Step '+n+'</b><span>'+title+'<small>'+en+'</small></span><em>'+qty+' 份 ›</em></button>')
+})
+}
+function browse(i,n=0){
+if(!loaded){refresh();return}
+current=i;stage=i===1?n:0
+const p=$('panel');p.scrollTop=0
+p.innerHTML='<nav>'+(stage?'<button onclick="browse(1)">‹ 七步驟</button>':'')+'<h2>'+topics[i]+'</h2><button onclick="this.closest(&quot;dialog&quot;).close()">關閉 ×</button></nav>'
+if(!p.open)p.showModal()
+if(i===1&&!stage){showSteps(p);return}
+if(stage){
+const [title,en,core]=stages[stage-1]
+p.insertAdjacentHTML('beforeend','<div class="core"><strong>'+stepLabel(stage)+'</strong><small>'+en+'</small><p><b>核心做法</b>　'+core+'</p></div>')
+}
 if(manage)manage(p)
-types.forEach((type,t)=>{let rows=db.filter(x=>x.i===i&&x.t===t);p.insertAdjacentHTML('beforeend','<h3>'+type+'　·　'+rows.length+'</h3>')
+types.forEach((type,t)=>{let rows=db.filter(x=>x.i===i&&x.t===t&&stepOf(x)===stage);p.insertAdjacentHTML('beforeend','<h3>'+type+'　·　'+rows.length+'</h3>')
+if(editing&&stage){const b=document.createElement('button');b.textContent='＋ 匯入';b.onclick=()=>{selected=t;$('category').selectedIndex=t;$('choose').click()};p.lastElementChild.append(b)}
 if(!rows.length)p.insertAdjacentHTML('beforeend','<small>尚無檔案</small>')
 rows.forEach(x=>{let r=document.createElement('article');r.innerHTML='<span></span><button class=blue>開啟檔案</button>';r.firstChild.textContent=x.name;r.lastChild.onclick=()=>view(x);if(!editing&&!preview(x))r.lastChild.textContent='下載檔案';if(manage)manage(r,x);p.append(r)})})
 p.insertAdjacentHTML('beforeend','<p><small>PDF 和圖片可在新分頁檢視。Office 等檔案將交由瀏覽器下載，再以對應程式開啟。</small></p>')
-if(!p.open)p.showModal()}
+}
 const root='https://api.github.com/repos/samliang0729-alt/Sam-AI/',folder='6S-TPM-TOC/',isPublic=true
 let token='',busy=false,selected=0,editing=false,loaded=false
 function status(s){$('notice').textContent=s;if($('status'))$('status').textContent=s}
@@ -85,7 +115,7 @@ rows=await r.json()
 }
 if(!Array.isArray(rows)||!rows.every(x=>safeName(x.name)&&/^[0-9a-f]{40}$/.test(x.sha)))throw Error('目錄格式錯誤')
 db.splice(0,db.length,...rows);loaded=true;draw()
-if($('panel').open)browse(current)
+if($('panel').open)browse(current,stage)
 status(editing?'已同步 · '+new Date().toLocaleTimeString():'公開閱覽 · 免登入即可開啟或下載')
 }catch(e){status('載入失敗，請重試。'+e.message)}finally{busy=false}
 }
@@ -173,22 +203,28 @@ else promptLogin()
 }
 function safeName(name){return /^[^/\\\x00-\x1f]+\.(pdf|docx?|xlsx?|pptx?|jpg|png|jpeg|webp|gif|txt|csv)$/i.test(name)}
 function encodeFile(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=()=>reject(Error('檔案讀取失敗'));r.readAsDataURL(file)})}
-async function change(i,t,files,remove=null){
+async function change(i,t,files,remove=null,dest=0){
+const origin=stage
 if(busy||!editing||!loaded||!token)return
+if(dest&&!confirm("移至 "+stepLabel(dest)+"？"))return
 if(!remove&&!confirm('這批檔案將公開給所有人下載，Git 歷史可能永久保留。確定發布？'))return
 busy=true
 try{
-const next=db.slice()
+const next=db.map(x=>x.i===1?{...x,step:stepOf(x)}:x)
 let count=0
 for(const f of files){
-const name=f.name,old=next.find(x=>x.i===i&&x.t===t&&x.name===name)
+const name=f.name,old=next.find(x=>x.i===i&&x.t===t&&stepOf(x)===origin&&x.name===name)
 if(!remove&&(!safeName(name)||!f.size||f.size>=100*1024*1024))throw Error('格式不符、空檔或達 100 MiB')
+if(dest){
+if(!old||next.some(x=>x.i===1&&x.t===t&&x.name===name&&stepOf(x)===dest))throw Error('目標步驟已有同名檔案或來源已變更')
+old.step=dest;count++;continue
+}
 if(old&&!confirm((remove?'從公開清單移除':'取代公開檔案')+'「'+name+'」？Git 歷史仍保留舊版。'))continue
 if(old)next.splice(next.indexOf(old),1)
 if(!remove){
 status('正在上傳 '+name)
 const b=await api('git/blobs','POST',{content:await encodeFile(f),encoding:'base64'})
-next.push({i,t,name,sha:b.sha})}
+next.push({i,t,name,sha:b.sha,...(i===1?{step:origin}:{})})}
 count++
 }
 if(!count)return
@@ -198,15 +234,21 @@ for(const x of next)if(!db.some(y=>asset(y)===asset(x)))changes.set(asset(x),x.s
 const tree=Array.from(changes,([path,sha])=>({path:folder+path,mode:'100644',type:'blob',sha}))
 tree.push({path:folder+'catalog.json',mode:'100644',type:'blob',content:JSON.stringify(next)})
 const tr=await api('git/trees','POST',{base_tree:base.tree,tree})
-const c=await api('git/commits','POST',{message:'更新公開知識庫 '+topics[i]+' / '+types[t],tree:tr.sha,parents:[base.sha]})
+const c=await api('git/commits','POST',{message:'更新公開知識庫 '+topics[i]+(origin?' Step '+(dest||origin):'')+' / '+types[t],tree:tr.sha,parents:[base.sha]})
 await api('git/refs/heads/main','PATCH',{sha:c.sha,force:false})
 base={sha:c.sha,tree:tr.sha};db.splice(0,db.length,...next)
 status('已同步 '+count+' 份。公開網站將在 GitHub Pages 部署完成後更新。')
 }catch(e){status('請重新整理核對同步結果。'+e.message)}
-finally{busy=false;draw();if($('panel').open)browse(current)}
+finally{busy=false;draw();if($('panel').open)browse(current,stage)}
 }
 function controls(el,x){
-if(x){let b=document.createElement('button');b.textContent='移除';b.onclick=()=>change(x.i,x.t,[x],x);el.append(b);return}
+if(x){if(stage){
+const move=document.createElement('select');move.setAttribute('aria-label','移動 '+x.name)
+move.add(new Option('移至步驟…',''))
+stages.forEach((_,k)=>{if(k+1!==stage)move.add(new Option(stepLabel(k+1),k+1))})
+move.onchange=()=>{const dest=Number(move.value);move.value='';if(dest)change(x.i,x.t,[x],x,dest)}
+el.append(move)}
+let b=document.createElement('button');b.textContent='移除';b.onclick=()=>change(x.i,x.t,[x],x);el.append(b);return}
 el.insertAdjacentHTML('beforeend','<section><select id=category>'+types.map(t=>'<option>'+t+'</option>').join('')+'</select><input type=file multiple hidden id=files><button class=blue id=choose>＋ 匯入並公開</button><p>PDF、Office、圖片、TXT、CSV　｜　任何人皆可下載，移除後 Git 歷史仍可能保留檔案。</p><p id=status></p></section>')
 $('status').textContent=$('notice').textContent;$('category').selectedIndex=selected;$('category').onchange=e=>selected=e.target.selectedIndex
 $('choose').onclick=()=>{if(!busy)$('files').click()}
