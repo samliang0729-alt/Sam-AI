@@ -1,13 +1,36 @@
-<!doctype html><html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.github.com; form-action 'none'; base-uri 'none'"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>HANBELL 現場改善知識庫</title>
+<!doctype html><html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.github.com; form-action 'none'; base-uri 'none'"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>HANBELL 6S/TPM/TOC/全面生產管理實務指南</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 32%,white,#e7f3ff 58%,#c3dfff);color:#102e6d;font-family:"Microsoft JhengHei",sans-serif;min-height:100vh}header,nav,article,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#ffffffbf;padding:14px 4%;border-bottom:1px solid #bdd6f4}header b{color:#145ac5;font:bold italic 22px Arial;letter-spacing:1px}header strong{border-left:1px solid #bed2ec;padding-left:14px}small,footer{color:#47628a;font-size:14px}header small{margin-left:auto}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #bcd6fa;border-radius:10px;padding:10px;cursor:pointer;max-width:100%}button:hover{box-shadow:0 5px 16px #1264dc30;transform:translateY(-2px);border-color:#2482ff}button{transition:.18s;font-weight:bold}main{max-width:1160px;margin:auto;text-align:center;padding:0 20px}h1{font-size:clamp(22px,3vw,38px);letter-spacing:2px;margin:24px 0 18px;color:#102b69}h1:before,h1:after{content:"///";color:#71afff;margin:0 1.5%;font:bold italic .7em Arial}.level,.blue{background:linear-gradient(115deg,#123c9e,#1979df);color:white;border:1px solid white}.level{width:44%;font-size:21px;box-shadow:0 7px 18px #164b9830;letter-spacing:2px}.level:last-child{width:87%;background:linear-gradient(#458ee7,#1548a4)}.level b{font:900 26px Arial;margin-right:15px}.map{display:grid;grid-template-columns:27% 46% 27%;align-items:center;padding:14px 0;position:relative}.map:before{content:'';position:absolute;inset:-5% 21%;border:2px solid #b5d6fb;border-radius:50%;z-index:-1}.side{display:grid;gap:15px}.tile{position:relative;display:flex;align-items:center;text-align:left;gap:14px;padding:14px 8%;border:2px solid white;background:linear-gradient(135deg,#fff,#eaf3ff);box-shadow:0 5px 0 #accbf875,0 9px 22px #2962b412;border-radius:18px;font-size:21px}.tile small{display:block;font-weight:400;margin-top:4px}.tile svg{width:25%;max-width:60px;filter:drop-shadow(1px 4px 3px #195db535)}i{position:absolute;right:-16px;background:linear-gradient(#68b6ff,#124dcc);color:white;border:2px solid white;border-radius:50%;font:bold 15px/32px Arial;width:36px;text-align:center}.right i{left:-16px}.right button{padding-left:12%}.temple{width:94%;margin:auto}footer{text-align:center;margin:20px auto;padding:0 15px}dialog{color:inherit;border:1px solid #bedafd;border-radius:20px;width:min(700px,95%);padding:24px}dialog::backdrop{background:#0d295583;backdrop-filter:blur(4px)}nav{justify-content:space-between}h2{margin:0}h3{background:#edf5ff;padding:10px;color:#1955ac;font-size:16px}article{padding:10px;border-bottom:1px solid #dfeafa}article span{flex:1;overflow-wrap:anywhere}section{background:#f1f7ff;padding:14px;margin:15px 0}section p{margin:0;font-size:14px}#status{color:#175db6}
 @media(max-width:850px){.tile{font-size:17px;gap:5px;padding:12px 7%}.tile small{font-size:12px}.map{grid-template-columns:30% 40% 30%}.level{width:70%}}
 @media(max-width:670px){.map{grid-template-columns:1fr 1fr;gap:9px}.temple{grid-row:1;grid-column:1/3;width:60%}.tile,.right button{padding:12px 3px;font-size:16px;justify-content:center}.tile svg{display:none}.tile small{font-size:11px}i{position:static;width:26px;font-size:12px;line-height:22px}.level,.level:last-child{width:100%;font-size:16px}main{padding:0 10px}header{justify-content:center}header small{margin:0}h1{letter-spacing:0}dialog{padding:14px}}
 .stage{display:grid;width:100%;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;text-align:left;margin:8px 0;padding:12px}.stage b{padding:6px 9px;color:white;background:linear-gradient(120deg,#2054bb,#217be3);border-radius:7px;font-size:14px}.stage small,.core small{display:block;font-size:13px;font-weight:400;margin-top:4px}.stage em{font:14px sans-serif;color:#235a9e}.core{margin-top:14px;padding:16px;background:#eaf4ff;border-left:4px solid #2266cf;border-radius:8px}.core strong{font-size:19px}.core p{margin:10px 0 0;line-height:1.7}h3{display:flex;align-items:center;justify-content:space-between}h3 button{padding:5px 10px;font-size:14px}article select{max-width:140px;font-size:14px}@media(max-width:520px){dialog{padding:12px}.stage{gap:6px;padding:10px 5px}.stage b{padding:5px}.stage small{font-size:11px}article span{flex-basis:100%}}
+[hidden]{display:none!important}
+:root{--muted:#466382;--panel:#ffffffdc;--line:#bbd4f2;--accent:#185eb5;--soft:#e8f2ff;--ink:#103065}
+body{color:var(--ink);background:radial-gradient(ellipse at 50% 40%,#fff,#e8f3ff 64%,#d2e7ff)}
+body.dark{color-scheme:dark;--muted:#b1c7e2;--panel:#13243e;--line:#314964;--accent:#85c4ff;--soft:#1c3553;--ink:#edf6ff;background:radial-gradient(ellipse at 50% 43%,#132f51,#081524 73%)}
+header,dialog,button,input,select{background:var(--panel);border-color:var(--line)}dialog{background:#f9fcff}body.dark dialog{background:#0e1d32}
+header b,a,#status,h3{color:var(--accent)}h3,section,.core{background:var(--soft)}article,header{border-color:var(--line)}small,footer{color:var(--muted)}
+h1{color:inherit;letter-spacing:1px;margin:18px 0;font-size:clamp(23px,3vw,37px)}h1:before,h1:after{content:none}
+.tabs{justify-content:center;gap:12px;margin:0 auto 30px;display:grid;grid-template-columns:repeat(3,1fr);max-width:740px}
+.tabs button{padding:14px 7px;font-size:18px;border-radius:13px;box-shadow:0 4px 10px #05254a0a}
+.tabs [aria-pressed=true]{background:#114caa;color:#fff;border-color:#114caa}
+.dark .tabs [aria-pressed=true]{color:#ffcf68;background:#14263e;border-color:#ffcf68}
+.dark .tile{background:linear-gradient(135deg,#192e4c,#10223d);border-color:#314967;box-shadow:0 5px 0 #071526}.dark .map:before{border-color:#2a486b}.dark .tile svg path{stroke:#89c3ff;fill:#2b5688}
+.tile:hover,.topic:hover{border-color:var(--accent)}
+.art{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:5%;text-align:left;max-width:1020px;margin:auto}
+.visual{text-align:center}.visual svg{width:100%;max-height:390px;filter:drop-shadow(0 10px 14px #1848881f)}
+.visual button{color:var(--accent);border-radius:30px;padding:11px 24px}
+.group{display:grid;gap:10px}.topic{display:flex;align-items:center;text-align:left;gap:14px;padding:13px 17px;box-shadow:0 5px 15px #09274e09;border-radius:15px;font-size:19px}
+.topic b{background:var(--color);color:white;min-width:40px;text-align:center;border-radius:12px;font:bold 16px/40px Arial}
+.topic small{font-weight:400;display:block;margin-top:3px;line-height:1.45}.topic em{margin-left:auto;font:24px Arial;color:var(--muted)}
+.art h2{font-size:23px;margin:0 0 6px}.art h2 span{font-size:13px;letter-spacing:2px;color:var(--accent);margin-left:10px}
+.map{margin:0 auto}.dark i{border-color:#1a365d}.dark .core{border-color:#75bcff}
+@media(max-width:760px){.art{grid-template-columns:1fr;gap:16px}.visual svg{max-height:240px;display:block;margin:auto}.tabs{gap:5px;margin-bottom:15px}.tabs button{font-size:14px;padding:12px 2px}.topic{font-size:17px;padding:10px}.group{gap:7px}header button{font-size:13px;padding:8px}h1{font-size:clamp(17px,4.7vw,26px);letter-spacing:0}.visual button{font-size:14px;padding:7px 14px}}
+@media(max-width:450px){.tabs button{font-size:12px}.topic small{font-size:13px}}
 </style></head><body>
-<header><b>HANBELL</b><strong>現場改善知識庫</strong><small id=mode>閱覽版</small><button id=refresh hidden onclick="refresh()">重新整理</button><button id=backReader hidden onclick="logout(false)">回閱覽版</button><button id=logout hidden onclick="logout()">登出並清除授權</button><button id=adminBtn onclick="openLogin(true)">管理版</button></header>
+<header><b>HANBELL</b><strong>現場改善知識庫</strong><small id=mode>閱覽版</small><button id=refresh hidden onclick="refresh()">重新整理</button><button id=backReader hidden onclick="logout(false)">回閱覽版</button><button id=logout hidden onclick="logout()">登出並清除授權</button><button id=adminBtn onclick="openLogin(true)">管理版</button><button id=theme onclick="theme(!document.body.classList.contains('dark'))">◐ 深淺色</button></header>
 <div style="text-align:center;padding:12px 5px 0"><small id=notice role=status>正在載入公開檔案…</small> </div>
-<dialog id=portal><nav><h2>現場改善知識庫</h2><button onclick="$('portal').close()">關閉 ×</button></nav><p>選擇使用方式</p><section><button class=blue onclick="$('portal').close();location.hash='reader';">閱覽版 · 開啟教材</button><button onclick="$('portal').close();location.hash='admin'">管理版 · 匯入與同步</button></section></dialog>
+<dialog id=portal><nav><h2>全面生產管理實務指南</h2><button onclick="$('portal').close()">關閉 ×</button></nav><p>選擇使用方式</p><section><button class=blue onclick="$('portal').close();location.hash='reader';">閱覽版 · 開啟教材</button><button onclick="$('portal').close();location.hash='admin'">管理版 · 匯入與同步</button></section></dialog>
 <dialog id=auth><nav><h2>連線 GitHub</h2><button onclick="$('auth').close()">關閉 ×</button></nav>
 <form id=access autocomplete=off><p>限專案擁有者 samliang0729-alt 操作。</p>
 <p>選擇「Only select repositories」，只授權 samliang0729-alt/Sam-AI。Contents 設為 Read and write。此權限涵蓋整個 Sam-AI 專案。匯入的檔案將公開，請勿上傳機密資料。</p>
@@ -15,9 +38,7 @@
 <p><input style="width:100%" id=key type=password autocomplete=off placeholder="github_pat_…" required></p>
 <small><label><input type=checkbox id=remember checked> 在此瀏覽器記住我</label><br>僅限個人裝置。授權會加密保存在此瀏覽器，使用同一瀏覽器設定檔的人也能進入管理版。共用電腦請取消勾選。</small><p id=error role=alert></p><button class=blue>連線</button></form></dialog>
 
-<main><h1>TPM 全面生產管理八大分科會</h1>
-<button class=level onclick="browse(0)"><b>TOC</b>限制理論</button>
-<div class=map><div class=side id=left></div>
+<main><h1>6S/TPM/TOC/全面生產管理實務指南</h1><nav class=tabs aria-label="選擇主題"><button id="tab-six" aria-controls="six" onclick="chooseTopic('six')">6S 現場管理</button><button id="tab-tpm" aria-controls="tpm" onclick="chooseTopic('tpm')">TPM 八大分科會</button><button id="tab-toc" aria-controls="toc" onclick="chooseTopic('toc')">TOC 限制理論</button></nav><div id=tpm><div class=map><div class=side id=left></div>
 <svg class=temple viewBox="0 0 500 410" aria-label="TPM 八大支柱">
 <defs>
 <linearGradient id=a><stop stop-color="#4a89e1"/><stop offset=".23" stop-color="#eaf6ff"/><stop offset=".45" stop-color="white"/><stop offset=".75" stop-color="#9ac5ff"/><stop offset="1" stop-color="#3467bd"/></linearGradient>
@@ -32,7 +53,12 @@
 <g fill="url(#b)"><rect x="40" y="333" width="420" height="14"/><rect x="25" y="347" width="450" height="17"/><rect x="10" y="364" width="480" height="21"/></g>
 <rect x="53" y="347" width="394" height="38" rx="4" fill="#ebf5ff" stroke="#81aee9"/><text x="250" y="373" text-anchor="middle" font-weight="bold" font-size="20" fill="#164890">全員參與 ・ 持續改善 ・ 追求零損失</text></svg>
 <div class="side right" id=right></div></div>
-<button class=level onclick="browse(9)"><b>6S</b>整理 · 整頓 · 清掃 · 清潔 · 素養 · 安全</button></main>
+</div><div class=art hidden id="six"><div class=visual><svg viewBox="0 0 440 410" role="img" aria-label="6S 現場管理六項環形圖"><circle cx="220" cy="205" r="200" stroke="var(--line)" fill="none"/><path d="M127.886 38.8223 A190 190 0 0 1 312.114 38.8223 L269.935 114.914 A103 103 0 0 0 170.065 114.914Z" fill="#1466bc"/><g text-anchor="middle" fill="white" transform="translate(220 59)"><text y="-8" font-size="15">01</text><text y="20" font-size="23" font-weight="bold">整理</text></g><path d="M317.857 42.1382 A190 190 0 0 1 409.971 201.684 L322.984 203.202 A103 103 0 0 0 273.049 116.712Z" fill="#087f89"/><g text-anchor="middle" fill="white" transform="translate(346.44 132)"><text y="-8" font-size="15">02</text><text y="20" font-size="23" font-weight="bold">整頓</text></g><path d="M409.971 208.316 A190 190 0 0 1 317.857 367.862 L273.049 293.288 A103 103 0 0 0 322.984 206.798Z" fill="#157654"/><g text-anchor="middle" fill="white" transform="translate(346.44 278)"><text y="-8" font-size="15">03</text><text y="20" font-size="23" font-weight="bold">清掃</text></g><path d="M312.114 371.178 A190 190 0 0 1 127.886 371.178 L170.065 295.086 A103 103 0 0 0 269.935 295.086Z" fill="#a55a09"/><g text-anchor="middle" fill="white" transform="translate(220 351)"><text y="-8" font-size="15">04</text><text y="20" font-size="23" font-weight="bold">清潔</text></g><path d="M122.143 367.862 A190 190 0 0 1 30.0289 208.316 L117.016 206.798 A103 103 0 0 0 166.951 293.288Z" fill="#694ebb"/><g text-anchor="middle" fill="white" transform="translate(93.5603 278)"><text y="-8" font-size="15">05</text><text y="20" font-size="23" font-weight="bold">素養</text></g><path d="M30.0289 201.684 A190 190 0 0 1 122.143 42.1382 L166.951 116.712 A103 103 0 0 0 117.016 203.202Z" fill="#ad4169"/><g text-anchor="middle" fill="white" transform="translate(93.5603 132)"><text y="-8" font-size="15">06</text><text y="20" font-size="23" font-weight="bold">安全</text></g><g text-anchor="middle" fill="currentColor"><text x="220" y="212" font-size="72" font-weight="900">6S</text><text x="220" y="247" font-size="22">現場管理</text></g></svg><button onclick="browse(9)">開啟 6S 綜合資料　↗</button></div><div><h2>6S 現場管理<span>六項管理</span></h2><div class=group id="list-six"></div></div></div><div class=art hidden id="toc"><div class=visual><svg viewBox="0 0 480 382" role="img" aria-label="產線瓶頸示意圖，三站每小時產能分別為十二、八、十件"><defs><linearGradient id="pipe" x2="0" y2="1"><stop stop-color="#669aeb"/><stop offset=".5" stop-color="#d8eeff"/><stop offset="1" stop-color="#4385dc"/></linearGradient></defs>
+<g text-anchor="middle" fill="currentColor"><text x="240" y="68" font-weight="900" font-size="62">TOC</text><text x="240" y="103" font-size="21">限制理論</text>
+<path d="M12 145H133L207 184H274L347 154H465V264H347L274 234H207L133 273H12Z" fill="url(#pipe)"/>
+<rect x="200" y="174" width="81" height="70" rx="12" fill="#ffb540" stroke="#bc6209" stroke-width="3"/>
+<path d="M213 209H268M254 195L268 209L254 223" stroke="#743909" stroke-width="7" fill="none"/>
+<path d="M240 174V149" stroke="#c87d11" stroke-width="2"/><text x="240" y="140" font-size="19" font-weight="bold">瓶頸</text><rect x="23" y="180" width="24" height="24" rx="5" fill="#175ba9" stroke="#deefff" stroke-width="2"/><rect x="23" y="214" width="24" height="24" rx="5" fill="#175ba9" stroke="#deefff" stroke-width="2"/><rect x="59" y="180" width="24" height="24" rx="5" fill="#175ba9" stroke="#deefff" stroke-width="2"/><rect x="59" y="214" width="24" height="24" rx="5" fill="#175ba9" stroke="#deefff" stroke-width="2"/><rect x="95" y="180" width="24" height="24" rx="5" fill="#175ba9" stroke="#deefff" stroke-width="2"/><rect x="95" y="214" width="24" height="24" rx="5" fill="#175ba9" stroke="#deefff" stroke-width="2"/><rect x="131" y="197" width="24" height="24" rx="5" fill="#175ba9" stroke="#deefff" stroke-width="2"/><rect x="334" y="180" width="24" height="24" rx="5" fill="#175ba9" stroke="#deefff" stroke-width="2"/><rect x="334" y="214" width="24" height="24" rx="5" fill="#175ba9" stroke="#deefff" stroke-width="2"/><rect x="384" y="180" width="24" height="24" rx="5" fill="#175ba9" stroke="#deefff" stroke-width="2"/><rect x="384" y="214" width="24" height="24" rx="5" fill="#175ba9" stroke="#deefff" stroke-width="2"/><rect x="434" y="180" width="24" height="24" rx="5" fill="#175ba9" stroke="#deefff" stroke-width="2"/><rect x="434" y="214" width="24" height="24" rx="5" fill="#175ba9" stroke="#deefff" stroke-width="2"/><text x="77" y="306" font-weight="bold" font-size="20">加工　12</text><text x="240" y="306" font-weight="bold" font-size="20">裝配　8</text><text x="402" y="306" font-weight="bold" font-size="20">試車　10</text><text x="240" y="351" font-size="16" fill="var(--muted)">產能示例（件／小時） · 整線上限為 8 件／小時</text></g></svg><button onclick="browse(0)">開啟 TOC 綜合資料　↗</button></div><div><h2>TOC 限制理論<span>五大聚焦步驟</span></h2><div class=group id="list-toc"></div></div></div></main>
 <footer id=hint></footer><dialog id=panel></dialog>
 <script id=records type=application/json>[]</script>
 <script>
@@ -44,7 +70,21 @@ $('hint').textContent=manage?'點選主題匯入檔案，完成後請儲存管�
 $('mode').textContent=(manage?'管理版':'閱覽版')+'　｜　'+db.length+' 份檔案'
 for(let id of ['left','right'])$(id).innerHTML=''
 icons.forEach((path,k)=>$(k<4?'left':'right').innerHTML+='<button class=tile onclick="browse('+(k+1)+')"><svg viewBox="0 0 56 56"><path d="'+path+'" fill="#c8e5ff" stroke="#246ed6" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>'+topics[k+1]+'<small>'+desc[k]+'</small></span><i>0'+(k+1)+'</i></button>')}
-const stageSets={1:[
+const stageSets={9:[
+['整理','Sort','區分必要與不必要的物品，移出現場不需要的物品。'],
+['整頓','Set in Order','定點、定品、定量，讓工具容易取用與歸位。'],
+['清掃','Shine','清除髒污，同時找出漏油、磨耗等異常。'],
+['清潔','Standardize','用照片與檢查表明確標示應維持的狀態。'],
+['素養','Sustain','透過每日確認與交班，讓執行標準成為習慣。'],
+['安全','Safety','辨識作業危害，通報風險並追蹤改善。']
+],0:[
+['找出限制','Identify','核對負荷、排隊與交付紀錄，找出限制整體產出的環節。'],
+['充分利用限制','Exploit','優先備妥物料與工具，減少瓶頸等待。'],
+['其他環節配合限制','Subordinate','讓上游依瓶頸節奏投料，避免堆積在製品。'],
+['提升限制能力','Elevate','若產出仍不足，評估增班、設備或製程改善。'],
+['重新確認限制','Repeat','改善後再檢視整體產出，找出下一個限制。']
+],
+1:[
 ['初期清掃','Initial Cleaning','以設備本體為中心，徹底清除灰塵、油污、切屑與異物。清掃即是點檢。'],
 ['發生源與困難部位對策','Countermeasures for Sources of Contamination & Hard-to-Access Areas','針對初期清掃發現的漏油、飛濺等污染源，以及狹窄死角、高處等清掃困難部位，從源頭改善。'],
 ['制定自主保全暫定基準','Tentative Standards','依前兩步維持設備清潔的經驗，將清掃、給油、鎖緊等項目標準化。'],
@@ -58,8 +98,8 @@ const stageSets={1:[
 ['MP 回饋','Maintenance Prevention','在新設備規劃階段，將既有設備的保全經驗、保全需求與新技術納入設計，兼顧可靠度、保養性、經濟性、操作性與安全性，減少保全支出及設備劣化耗損。']
 ]}
 let stage=0
-function stepOf(x){return stageSets[x.i]?(x.step??1):0}
-function stepLabel(n){return 'Step '+n+'　'+stageSets[current][n-1][0]}
+function stepOf(x){return stageSets[x.i]?(x.step??(x.i===0||x.i===9?0:1)):0}
+function stepLabel(n){return (current===9?'6S · ':'Step ')+n+'　'+stageSets[current][n-1][0]}
 function showSteps(p){
 p.insertAdjacentHTML('beforeend','<p>選擇步驟，查看核心做法與四類資料。</p>')
 stageSets[current].forEach(([title,en],k)=>{
@@ -71,16 +111,17 @@ function browse(i,n=0){
 if(!loaded){refresh();return}
 current=i;stage=stageSets[i]?n:0
 const p=$('panel');p.scrollTop=0
-p.innerHTML='<nav>'+(stage?'<button onclick="browse(current)">‹ '+(i===2?'三步驟':'七步驟')+'</button>':'')+'<h2>'+topics[i]+'</h2><button onclick="this.closest(&quot;dialog&quot;).close()">關閉 ×</button></nav>'
+p.innerHTML='<nav>'+(stage&&(i===1||i===2)?'<button onclick="browse(current)">‹ '+(i===2?'三步驟':'七步驟')+'</button>':'')+'<h2>'+topics[i]+'</h2><button onclick="this.closest(&quot;dialog&quot;).close()">關閉 ×</button></nav>'
 if(!p.open)p.showModal()
-if(stageSets[i]&&!stage){showSteps(p);return}
+if((i===1||i===2)&&!stage){showSteps(p);return}
+if(!stage&&(i===0||i===9))p.querySelector("h2").textContent+=" · 綜合資料"
 if(stage){
 const [title,en,core]=stageSets[current][stage-1]
 p.insertAdjacentHTML('beforeend','<div class="core"><strong>'+stepLabel(stage)+'</strong><small>'+en+'</small><p><b>核心做法</b>　'+core+'</p></div>')
 }
 if(manage)manage(p)
 types.forEach((type,t)=>{let rows=db.filter(x=>x.i===i&&x.t===t&&stepOf(x)===stage);p.insertAdjacentHTML('beforeend','<h3>'+type+'　·　'+rows.length+'</h3>')
-if(editing&&stage){const b=document.createElement('button');b.textContent='＋ 匯入';b.onclick=()=>{selected=t;$('category').selectedIndex=t;$('choose').click()};p.lastElementChild.append(b)}
+if(editing&&stageSets[i]){const b=document.createElement('button');b.textContent='＋ 匯入';b.onclick=()=>{selected=t;$('category').selectedIndex=t;$('choose').click()};p.lastElementChild.append(b)}
 if(!rows.length)p.insertAdjacentHTML('beforeend','<small>尚無檔案</small>')
 rows.forEach(x=>{let r=document.createElement('article');r.innerHTML='<span></span><button class=blue>開啟檔案</button>';r.firstChild.textContent=x.name;r.lastChild.onclick=()=>view(x);if(!editing&&!preview(x))r.lastChild.textContent='下載檔案';if(manage)manage(r,x);p.append(r)})})
 p.insertAdjacentHTML('beforeend','<p><small>PDF 和圖片可在新分頁檢視。Office 等檔案將交由瀏覽器下載，再以對應程式開啟。</small></p>')
@@ -210,7 +251,7 @@ function encodeFile(file){return new Promise((resolve,reject)=>{let r=new FileRe
 async function change(i,t,files,remove=null,dest=0){
 const origin=stage
 if(busy||!editing||!loaded||!token)return
-if(dest&&!confirm("移至 "+stepLabel(dest)+"？"))return
+if(dest&&!confirm("移至 "+(dest===-1?'綜合資料':stepLabel(dest))+"？"))return
 if(!remove&&!confirm('這批檔案將公開給所有人下載，Git 歷史可能永久保留。確定發布？'))return
 busy=true
 try{
@@ -220,8 +261,8 @@ for(const f of files){
 const name=f.name,old=next.find(x=>x.i===i&&x.t===t&&stepOf(x)===origin&&x.name===name)
 if(!remove&&(!safeName(name)||!f.size||f.size>=100*1024*1024))throw Error('格式不符、空檔或達 100 MiB')
 if(dest){
-if(!old||next.some(x=>x.i===i&&x.t===t&&x.name===name&&stepOf(x)===dest))throw Error('目標步驟已有同名檔案或來源已變更')
-old.step=dest;count++;continue
+if(!old||next.some(x=>x.i===i&&x.t===t&&x.name===name&&stepOf(x)===Math.max(0,dest)))throw Error('目標步驟已有同名檔案或來源已變更')
+old.step=Math.max(0,dest);count++;continue
 }
 if(old&&!confirm((remove?'從公開清單移除':'取代公開檔案')+'「'+name+'」？Git 歷史仍保留舊版。'))continue
 if(old)next.splice(next.indexOf(old),1)
@@ -238,7 +279,7 @@ for(const x of next)if(!db.some(y=>asset(y)===asset(x)))changes.set(asset(x),x.s
 const tree=Array.from(changes,([path,sha])=>({path:folder+path,mode:'100644',type:'blob',sha}))
 tree.push({path:folder+'catalog.json',mode:'100644',type:'blob',content:JSON.stringify(next)})
 const tr=await api('git/trees','POST',{base_tree:base.tree,tree})
-const c=await api('git/commits','POST',{message:'更新公開知識庫 '+topics[i]+(origin?' Step '+(dest||origin):'')+' / '+types[t],tree:tr.sha,parents:[base.sha]})
+const c=await api('git/commits','POST',{message:'更新公開知識庫 '+topics[i]+(origin?' Step '+Math.max(0,dest||origin):'')+' / '+types[t],tree:tr.sha,parents:[base.sha]})
 await api('git/refs/heads/main','PATCH',{sha:c.sha,force:false})
 base={sha:c.sha,tree:tr.sha};db.splice(0,db.length,...next)
 status('已同步 '+count+' 份。公開網站將在 GitHub Pages 部署完成後更新。')
@@ -246,11 +287,11 @@ status('已同步 '+count+' 份。公開網站將在 GitHub Pages 部署完成�
 finally{busy=false;draw();if($('panel').open)browse(current,stage)}
 }
 function controls(el,x){
-if(x){if(stage){
+if(x){if(stageSets[x.i]){
 const move=document.createElement('select');move.setAttribute('aria-label','移動 '+x.name)
 move.add(new Option('移至步驟…',''))
 stageSets[current].forEach((_,k)=>{if(k+1!==stage)move.add(new Option(stepLabel(k+1),k+1))})
-move.onchange=()=>{const dest=Number(move.value);move.value='';if(dest)change(x.i,x.t,[x],x,dest)}
+if((x.i===9||x.i===0)&&stage)move.add(new Option('綜合資料','-1'));move.onchange=()=>{const dest=Number(move.value);move.value='';if(dest)change(x.i,x.t,[x],x,dest)}
 el.append(move)}
 let b=document.createElement('button');b.textContent='移除';b.onclick=()=>change(x.i,x.t,[x],x);el.append(b);return}
 el.insertAdjacentHTML('beforeend','<section><select id=category>'+types.map(t=>'<option>'+t+'</option>').join('')+'</select><input type=file multiple hidden id=files><button class=blue id=choose>＋ 匯入並公開</button><p>PDF、Office、圖片、TXT、CSV　｜　任何人皆可下載，移除後 Git 歷史仍可能保留檔案。</p><p id=status></p></section>')
@@ -286,5 +327,27 @@ window.addEventListener('beforeunload',e=>{if(busy&&editing){e.preventDefault();
 window.addEventListener('focus',()=>{if(loaded&&!$('panel').open&&!$('auth').open)refresh(true)})
 setInterval(()=>{if(loaded&&!$('panel').open&&!document.hidden&&!$('auth').open)refresh(true)},isPublic?120000:60000)
 window.addEventListener('pageshow',e=>{if(e.persisted&&editing)location.reload()})
-draw();route();if(location.hash!=='#admin')refresh()
+let activeTopic='tpm'
+function pref(k,v){try{if(v===undefined)return localStorage.getItem('hbGuide.'+k);localStorage.setItem('hbGuide.'+k,v)}catch{}}
+function theme(dark){
+document.body.classList.toggle('dark',dark)
+$('theme').textContent=dark?'☀ 淺色':'☾ 深色'
+pref('dark',dark?'yes':'no')
+}
+function chooseTopic(id){
+activeTopic=['six','toc','tpm'].includes(id)?id:'tpm'
+for(const value of ['six','toc','tpm']){
+$(value).hidden=value!==activeTopic
+$('tab-'+value).setAttribute('aria-pressed',String(value===activeTopic))
+}
+pref('topic',activeTopic)
+}
+function buildArt(){
+const colors=['#1466bc','#087f89','#157654','#a55a09','#694ebb','#ad4169']
+for(const [id,i] of [['six',9],['toc',0]]){
+$('list-'+id).innerHTML=stageSets[i].map(([title,en,core],k)=>'<button class="topic" style="--color:'+colors[k]+'" onclick="browse('+i+','+(k+1)+')"><b>0'+(k+1)+'</b><span>'+title+'<small>'+core+'</small></span><em>›</em></button>').join('')
+}
+}
+
+theme(pref('dark')==='yes');buildArt();chooseTopic(pref('topic'));draw();route();if(location.hash!=='#admin')refresh()
 </script></body></html>
