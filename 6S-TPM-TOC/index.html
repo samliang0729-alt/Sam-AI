@@ -62,7 +62,7 @@ h1{color:inherit;letter-spacing:1px;margin:18px 0;font-size:clamp(23px,3vw,37px)
 <footer id=hint></footer><dialog id=panel></dialog>
 <script id=records type=application/json>[]</script>
 <script>
-const $=id=>document.getElementById(id),db=JSON.parse($('records').textContent),topics=['TOC 限制理論','自主保全','計畫保全','個別改善','品質保養','初期管理','教育訓練','間接效率','安全環境','6S 現場管理'],types=['基礎教材','使用相關表單','案例分享','其他資料'],desc=['七步驟管理','三步驟管理','消除製程損失','維持品質條件','新設備導入','培育專業技能','優化間接作業','安全與環境管理']
+const $=id=>document.getElementById(id),db=JSON.parse($('records').textContent),topics=['TOC 限制理論','自主保全','計畫保全','個別改善','品質保養','初期管理','教育訓練','間接效率','安全環境','6S 現場管理'],types=['基礎教材','使用相關表單','案例分享','其他資料'],desc=['七步驟管理','四大主題','消除製程損失','維持品質條件','新設備導入','培育專業技能','優化間接作業','安全與環境管理']
 const icons=['M6 43L26 23Q22 5 40 6L32 15 39 22 48 14Q49 32 32 30L13 50Z','M6 11H46V46H6Z M6 21H46M16 6V15M36 6V15 M40 27A12 12 0 1 0 40.1 27 M40 32V39L45 42','M6 46H48M10 40V32H16V40ZM24 40V25H30V40ZM38 40V18H44V40ZM7 23L21 14 27 17 43 5H34M43 5V12','M27 4L47 11Q49 42 27 50Q5 42 7 11Z M17 26L24 33 38 18','M26 46H7V6H39V20M15 16H30M15 24H23 M35 24A10 10 0 1 0 35.1 24 M42 42L50 50','M3 17L27 6 51 17 27 28Z M12 23V36Q27 46 42 36V23M50 17V34','M23 8A21 21 0 1 0 46 31H23Z M30 4V24H50Q48 6 30 4Z','M6 34Q6 11 22 11M32 11Q48 12 48 34M22 25V7H32V25M4 34H50V41H4Z']
 let current=0,manage=null
 function home(){
@@ -95,23 +95,24 @@ const stageSets={9:[
 ],2:[
 ['預知保全 CBM','Condition-Based Maintenance','透過感測器或儀器監測設備的振動、溫度、油質與電流，在出現異常徵兆時安排維修。'],
 ['改良保全 CM','Corrective Maintenance','針對反覆發生故障的部位，改變設計或材質，提升設備可靠性與易維護性。'],
-['MP 回饋','Maintenance Prevention','在新設備規劃階段，將既有設備的保全經驗、保全需求與新技術納入設計，兼顧可靠度、保養性、經濟性、操作性與安全性，減少保全支出及設備劣化耗損。']
+['MP 回饋','Maintenance Prevention','在新設備規劃階段，將既有設備的保全經驗、保全需求與新技術納入設計，兼顧可靠度、保養性、經濟性、操作性與安全性，減少保全支出及設備劣化耗損。'],
+['黃卡看板','Yellow Card Board','用黃卡記錄設備異常、責任人與預定完成日，在看板上追蹤處理進度，確認改善效果後結案。']
 ]}
 let stage=0
 function stepOf(x){return stageSets[x.i]?(x.step??(x.i===0||x.i===9?0:1)):0}
-function stepLabel(n){return (current===9?'6S · ':'Step ')+n+'　'+stageSets[current][n-1][0]}
+function stepLabel(n){return (current===2?'主題 ':current===9?'6S · ':'Step ')+n+'　'+stageSets[current][n-1][0]}
 function showSteps(p){
-p.insertAdjacentHTML('beforeend','<p>選擇步驟，查看核心做法與四類資料。</p>')
+p.insertAdjacentHTML('beforeend','<p>選擇'+(current===2?'主題':'步驟')+'，查看核心做法與四類資料。</p>')
 stageSets[current].forEach(([title,en],k)=>{
 const n=k+1,qty=db.filter(x=>x.i===current&&stepOf(x)===n).length
-p.insertAdjacentHTML('beforeend','<button class="stage" onclick="browse(current,'+n+')"><b>Step '+n+'</b><span>'+title+'<small>'+en+'</small></span><em>'+qty+' 份 ›</em></button>')
+p.insertAdjacentHTML('beforeend','<button class="stage" onclick="browse(current,'+n+')"><b>'+(current===2?'主題 ':'Step ')+n+'</b><span>'+title+'<small>'+en+'</small></span><em>'+qty+' 份 ›</em></button>')
 })
 }
 function browse(i,n=0){
 if(!loaded){refresh();return}
 current=i;stage=stageSets[i]?n:0
 const p=$('panel');p.scrollTop=0
-p.innerHTML='<nav>'+(stage&&(i===1||i===2)?'<button onclick="browse(current)">‹ '+(i===2?'三步驟':'七步驟')+'</button>':'')+'<h2>'+topics[i]+'</h2><button onclick="this.closest(&quot;dialog&quot;).close()">關閉 ×</button></nav>'
+p.innerHTML='<nav>'+(stage&&(i===1||i===2)?'<button onclick="browse(current)">‹ '+(i===2?'四大主題':'七步驟')+'</button>':'')+'<h2>'+topics[i]+'</h2><button onclick="this.closest(&quot;dialog&quot;).close()">關閉 ×</button></nav>'
 if(!p.open)p.showModal()
 if((i===1||i===2)&&!stage){showSteps(p);return}
 if(!stage&&(i===0||i===9))p.querySelector("h2").textContent+=" · 綜合資料"
@@ -281,7 +282,7 @@ for(const f of files){
 const name=f.name,old=next.find(x=>x.i===i&&x.t===t&&stepOf(x)===origin&&x.name===name)
 if(!remove&&(!safeName(name)||!f.size||f.size>=2147483648))throw Error('格式不符、空檔或達 2 GiB')
 if(dest){
-if(!old||next.some(x=>x.i===i&&x.t===t&&x.name===name&&stepOf(x)===Math.max(0,dest)))throw Error('目標步驟已有同名檔案或來源已變更')
+if(!old||next.some(x=>x.i===i&&x.t===t&&x.name===name&&stepOf(x)===Math.max(0,dest)))throw Error('目標分類已有同名檔案或來源已變更')
 old.step=Math.max(0,dest);count++;continue
 }
 if(old&&!confirm((remove?'從公開清單移除':'取代公開檔案')+'「'+name+'」？舊檔仍可由公開連結下載。'))continue
@@ -296,7 +297,7 @@ if(pending.length){await enqueue(pending);return}
 const tree=[]
 tree.push({path:folder+'catalog.json',mode:'100644',type:'blob',content:JSON.stringify(next)})
 const tr=await api('git/trees','POST',{base_tree:base.tree,tree})
-const c=await api('git/commits','POST',{message:'更新公開知識庫 '+topics[i]+(origin?' Step '+Math.max(0,dest||origin):'')+' / '+types[t],tree:tr.sha,parents:[base.sha]})
+const c=await api('git/commits','POST',{message:'更新公開知識庫 '+topics[i]+(origin?(i===2?' 主題 ':' Step ')+Math.max(0,dest||origin):'')+' / '+types[t],tree:tr.sha,parents:[base.sha]})
 await api('git/refs/heads/main','PATCH',{sha:c.sha,force:false})
 base={sha:c.sha,tree:tr.sha};db.splice(0,db.length,...next)
 status('已同步 '+count+' 份。公開網站將在 GitHub Pages 部署完成後更新。')
@@ -306,7 +307,7 @@ finally{busy=false;draw();if($('panel').open)browse(current,stage)}
 function controls(el,x){
 if(x){if(stageSets[x.i]){
 const move=document.createElement('select');move.setAttribute('aria-label','移動 '+x.name)
-move.add(new Option('移至步驟…',''))
+move.add(new Option(current===2?'移至主題…':'移至步驟…',''))
 stageSets[current].forEach((_,k)=>{if(k+1!==stage)move.add(new Option(stepLabel(k+1),k+1))})
 if((x.i===9||x.i===0)&&stage)move.add(new Option('綜合資料','-1'));move.onchange=()=>{const dest=Number(move.value);move.value='';if(dest)change(x.i,x.t,[x],x,dest)}
 el.append(move)}
