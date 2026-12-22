@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.github.com; form-action 'none'; base-uri 'none'"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>HANBELL 6S/TPM/TOC/全面生產管理實務指南</title>
+<!doctype html><html lang="zh-Hant"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; form-action 'none'; base-uri 'none'"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>HANBELL 6S/TPM/TOC/全面生產管理實務指南</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 32%,white,#e7f3ff 58%,#c3dfff);color:#102e6d;font-family:"Microsoft JhengHei",sans-serif;min-height:100vh}header,nav,article,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#ffffffbf;padding:14px 4%;border-bottom:1px solid #bdd6f4}header b{color:#145ac5;font:bold italic 22px Arial;letter-spacing:1px}header strong{border-left:1px solid #bed2ec;padding-left:14px}small,footer{color:#47628a;font-size:14px}header small{margin-left:auto}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #bcd6fa;border-radius:10px;padding:10px;cursor:pointer;max-width:100%}button:hover{box-shadow:0 5px 16px #1264dc30;transform:translateY(-2px);border-color:#2482ff}button{transition:.18s;font-weight:bold}main{max-width:1160px;margin:auto;text-align:center;padding:0 20px}h1{font-size:clamp(22px,3vw,38px);letter-spacing:2px;margin:24px 0 18px;color:#102b69}h1:before,h1:after{content:"///";color:#71afff;margin:0 1.5%;font:bold italic .7em Arial}.level,.blue{background:linear-gradient(115deg,#123c9e,#1979df);color:white;border:1px solid white}.level{width:44%;font-size:21px;box-shadow:0 7px 18px #164b9830;letter-spacing:2px}.level:last-child{width:87%;background:linear-gradient(#458ee7,#1548a4)}.level b{font:900 26px Arial;margin-right:15px}.map{display:grid;grid-template-columns:27% 46% 27%;align-items:center;padding:14px 0;position:relative}.map:before{content:'';position:absolute;inset:-5% 21%;border:2px solid #b5d6fb;border-radius:50%;z-index:-1}.side{display:grid;gap:15px}.tile{position:relative;display:flex;align-items:center;text-align:left;gap:14px;padding:14px 8%;border:2px solid white;background:linear-gradient(135deg,#fff,#eaf3ff);box-shadow:0 5px 0 #accbf875,0 9px 22px #2962b412;border-radius:18px;font-size:21px}.tile small{display:block;font-weight:400;margin-top:4px}.tile svg{width:25%;max-width:60px;filter:drop-shadow(1px 4px 3px #195db535)}i{position:absolute;right:-16px;background:linear-gradient(#68b6ff,#124dcc);color:white;border:2px solid white;border-radius:50%;font:bold 15px/32px Arial;width:36px;text-align:center}.right i{left:-16px}.right button{padding-left:12%}.temple{width:94%;margin:auto}footer{text-align:center;margin:20px auto;padding:0 15px}dialog{color:inherit;border:1px solid #bedafd;border-radius:20px;width:min(700px,95%);padding:24px}dialog::backdrop{background:#0d295583;backdrop-filter:blur(4px)}nav{justify-content:space-between}h2{margin:0}h3{background:#edf5ff;padding:10px;color:#1955ac;font-size:16px}article{padding:10px;border-bottom:1px solid #dfeafa}article span{flex:1;overflow-wrap:anywhere}section{background:#f1f7ff;padding:14px;margin:15px 0}section p{margin:0;font-size:14px}#status{color:#175db6}
 @media(max-width:850px){.tile{font-size:17px;gap:5px;padding:12px 7%}.tile small{font-size:12px}.map{grid-template-columns:30% 40% 30%}.level{width:70%}}
@@ -123,8 +123,8 @@ if(manage)manage(p)
 types.forEach((type,t)=>{let rows=db.filter(x=>x.i===i&&x.t===t&&stepOf(x)===stage);p.insertAdjacentHTML('beforeend','<h3>'+type+'　·　'+rows.length+'</h3>')
 if(editing&&stageSets[i]){const b=document.createElement('button');b.textContent='＋ 匯入';b.onclick=()=>{selected=t;$('category').selectedIndex=t;$('choose').click()};p.lastElementChild.append(b)}
 if(!rows.length)p.insertAdjacentHTML('beforeend','<small>尚無檔案</small>')
-rows.forEach(x=>{let r=document.createElement('article');r.innerHTML='<span></span><button class=blue>開啟檔案</button>';r.firstChild.textContent=x.name;r.lastChild.onclick=()=>view(x);if(!editing&&!preview(x))r.lastChild.textContent='下載檔案';if(manage)manage(r,x);p.append(r)})})
-p.insertAdjacentHTML('beforeend','<p><small>PDF 和圖片可在新分頁檢視。Office 等檔案將交由瀏覽器下載，再以對應程式開啟。</small></p>')
+rows.forEach(x=>{let r=document.createElement('article');r.innerHTML='<span></span><button class=blue>開啟檔案</button>';r.firstChild.textContent=x.name;r.lastChild.onclick=()=>view(x);if(x.release||(!editing&&!preview(x)))r.lastChild.textContent='下載檔案';if(manage)manage(r,x);p.append(r)})})
+p.insertAdjacentHTML('beforeend','<p><small>GitHub Releases 教材會下載至您的裝置，請用對應程式開啟。</small></p>')
 }
 const root='https://api.github.com/repos/samliang0729-alt/Sam-AI/',folder='6S-TPM-TOC/',isPublic=true
 let token='',busy=false,selected=0,editing=false,loaded=false
@@ -154,7 +154,7 @@ if(editing){
 const h=await api('commits/main'),r=await api('contents/'+folder+'catalog.json?ref='+h.sha,'GET',undefined,true)
 rows=JSON.parse(await r.text());base={sha:h.sha,tree:h.commit.tree.sha}
 }else{
-const r=await fetch('./catalog.json',{cache:'no-store'})
+const r=await fetch('https://raw.githubusercontent.com/samliang0729-alt/Sam-AI/main/6S-TPM-TOC/catalog.json?v='+Date.now(),{cache:'no-store'})
 if(!r.ok)throw Error('無法載入目錄')
 rows=await r.json()
 }
@@ -248,35 +248,52 @@ else promptLogin()
 }
 function safeName(name){return /^[^/\\\x00-\x1f]+\.(pdf|docx?|xlsx?|pptx?|jpg|png|jpeg|webp|gif|txt|csv)$/i.test(name)}
 function encodeFile(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=()=>reject(Error('檔案讀取失敗'));r.readAsDataURL(file)})}
+async function enqueue(items){
+ const ref='hb-upload-'+crypto.randomUUID(),tree=[],metadata=[]
+ let j=0
+ for(const {f,x} of items){
+ const parts=[]
+ for(let pos=0;pos<f.size;pos+=8388608){
+ status('傳送 '+f.name+' · '+Math.floor(pos/f.size*100)+'%')
+ const b=await api('git/blobs','POST',{content:await encodeFile(f.slice(pos,pos+8388608)),encoding:'base64'})
+ const path=j+'-'+parts.length
+ parts.push(path);tree.push({path,mode:'100644',type:'blob',sha:b.sha})
+ }
+ metadata.push({...x,size:f.size,parts});j++
+ }
+ const tr=await api('git/trees','POST',{tree})
+ const c=await api('git/commits','POST',{message:'Stage HANBELL release material',tree:tr.sha,parents:[]})
+ await api('git/refs','POST',{ref:'refs/heads/'+ref,sha:c.sha})
+ await api('contents/'+folder+'release-queue/batch.json','PUT',{branch:'main',message:'Publish HANBELL teaching materials',content:await encodeFile(new Blob([JSON.stringify({ref,commit:c.sha,items:metadata})]))})
+ status('已送出 '+items.length+' 份，GitHub Releases 正在發布。完成後才會顯示新檔。')
+}
 async function change(i,t,files,remove=null,dest=0){
-const origin=stage
+const pending=[];const origin=stage
 if(busy||!editing||!loaded||!token)return
 if(dest&&!confirm("移至 "+(dest===-1?'綜合資料':stepLabel(dest))+"？"))return
 if(!remove&&!confirm('這批檔案將公開給所有人下載，Git 歷史可能永久保留。確定發布？'))return
 busy=true
 try{
+try{await api('contents/'+folder+'release-queue/batch.json?ref=main');throw Error('上一批仍在發布，請稍後重試或檢查 GitHub Actions。')}catch(e){if(e.code!==404)throw e}
 const next=db.map(x=>stageSets[x.i]?{...x,step:stepOf(x)}:x)
 let count=0
 for(const f of files){
 const name=f.name,old=next.find(x=>x.i===i&&x.t===t&&stepOf(x)===origin&&x.name===name)
-if(!remove&&(!safeName(name)||!f.size||f.size>=100*1024*1024))throw Error('格式不符、空檔或達 100 MiB')
+if(!remove&&(!safeName(name)||!f.size||f.size>=2147483648))throw Error('格式不符、空檔或達 2 GiB')
 if(dest){
 if(!old||next.some(x=>x.i===i&&x.t===t&&x.name===name&&stepOf(x)===Math.max(0,dest)))throw Error('目標步驟已有同名檔案或來源已變更')
 old.step=Math.max(0,dest);count++;continue
 }
-if(old&&!confirm((remove?'從公開清單移除':'取代公開檔案')+'「'+name+'」？Git 歷史仍保留舊版。'))continue
+if(old&&!confirm((remove?'從公開清單移除':'取代公開檔案')+'「'+name+'」？舊檔仍可由公開連結下載。'))continue
 if(old)next.splice(next.indexOf(old),1)
 if(!remove){
 status('正在上傳 '+name)
-const b=await api('git/blobs','POST',{content:await encodeFile(f),encoding:'base64'})
-next.push({i,t,name,sha:b.sha,...(stageSets[i]?{step:origin}:{})})}
+pending.push({f,x:{i,t,name,...(stageSets[i]?{step:origin}:{})}})}
 count++
 }
 if(!count)return
-let changes=new Map()
-for(const x of db)if(!next.some(y=>asset(y)===asset(x)))changes.set(asset(x),null)
-for(const x of next)if(!db.some(y=>asset(y)===asset(x)))changes.set(asset(x),x.sha)
-const tree=Array.from(changes,([path,sha])=>({path:folder+path,mode:'100644',type:'blob',sha}))
+if(pending.length){await enqueue(pending);return}
+const tree=[]
 tree.push({path:folder+'catalog.json',mode:'100644',type:'blob',content:JSON.stringify(next)})
 const tr=await api('git/trees','POST',{base_tree:base.tree,tree})
 const c=await api('git/commits','POST',{message:'更新公開知識庫 '+topics[i]+(origin?' Step '+Math.max(0,dest||origin):'')+' / '+types[t],tree:tr.sha,parents:[base.sha]})
@@ -294,12 +311,18 @@ stageSets[current].forEach((_,k)=>{if(k+1!==stage)move.add(new Option(stepLabel(
 if((x.i===9||x.i===0)&&stage)move.add(new Option('綜合資料','-1'));move.onchange=()=>{const dest=Number(move.value);move.value='';if(dest)change(x.i,x.t,[x],x,dest)}
 el.append(move)}
 let b=document.createElement('button');b.textContent='移除';b.onclick=()=>change(x.i,x.t,[x],x);el.append(b);return}
-el.insertAdjacentHTML('beforeend','<section><select id=category>'+types.map(t=>'<option>'+t+'</option>').join('')+'</select><input type=file multiple hidden id=files><button class=blue id=choose>＋ 匯入並公開</button><p>PDF、Office、圖片、TXT、CSV　｜　任何人皆可下載，移除後 Git 歷史仍可能保留檔案。</p><p id=status></p></section>')
+el.insertAdjacentHTML('beforeend','<section><select id=category>'+types.map(t=>'<option>'+t+'</option>').join('')+'</select><input type=file multiple hidden id=files><button class=blue id=choose>＋ 匯入並公開</button><p>PDF、Office、圖片、TXT、CSV　｜　GitHub Releases 公開下載，單檔須小於 2 GiB。移除只會更新目錄，原下載連結仍有效。</p><p id=status></p></section>')
 $('status').textContent=$('notice').textContent;$('category').selectedIndex=selected;$('category').onchange=e=>selected=e.target.selectedIndex
 $('choose').onclick=()=>{if(!busy)$('files').click()}
 $('files').onchange=e=>change(current,selected,Array.from(e.target.files))
 }
 async function view(x){
+if(x.release){
+ if(!/^hanbell-materials-\d{3,}$/.test(x.release)||!/^([0-9a-f]{64})\.[a-z0-9]+$/.test(x.file))return alert('下載路徑錯誤')
+ const a=document.createElement('a')
+ a.href='https://github.com/samliang0729-alt/Sam-AI/releases/download/'+x.release+'/'+x.file
+ a.rel='noopener';a.target='_blank';a.click();return
+}
 if(!editing){
 const a=document.createElement('a');a.href='./'+asset(x)
 if(preview(x)){a.target='_blank';a.rel='noopener'}else a.download=x.name
