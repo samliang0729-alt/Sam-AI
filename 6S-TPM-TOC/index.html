@@ -304,8 +304,52 @@ status('已同步 '+count+' 份。公開網站將在 GitHub Pages 部署完成�
 }catch(e){status('請重新整理核對同步結果。'+e.message)}
 finally{busy=false;draw();if($('panel').open)browse(current,stage)}
 }
+async function saveTitle(x,value){
+ if(busy||!editing||!loaded||!token||!db.includes(x))throw Error('請重新整理後再試。')
+ const ext=x.name.slice(x.name.lastIndexOf('.'))
+ let stem=value.trim()
+ if(stem.toLowerCase().endsWith(ext.toLowerCase())&&stem!==x.name.slice(0,-ext.length))stem=stem.slice(0,-ext.length).trim()
+ const name=stem+ext
+ if(!stem||!safeName(name)||/[<>:"|?*]/.test(stem))throw Error('請輸入有效名稱，不可空白或含有路徑及檔名保留字元。')
+ if(name===x.name)return
+ if(db.some(y=>y!==x&&x.i===y.i&&x.t===y.t&&stepOf(x)===stepOf(y)&&y.name.normalize().toLowerCase()===name.normalize().toLowerCase()))throw Error('此分類已有同名檔案，請換一個名稱。')
+ busy=true
+ try{
+ status('正在儲存名稱…')
+ const head=await api('commits/main')
+ if(head.sha!==base.sha)throw Error('目錄或專案已有更新，請重新整理後再改名。')
+ try{await api('contents/'+folder+'release-queue/batch.json?ref='+head.sha);throw Error('教材正在發布，請待發布完成後重新整理。')}catch(e){if(e.code!==404)throw e}
+ const next=db.map(y=>y===x?{...x,name}:y)
+ const tr=await api('git/trees','POST',{base_tree:base.tree,tree:[{path:folder+'catalog.json',mode:'100644',type:'blob',content:JSON.stringify(next)}]})
+ const c=await api('git/commits','POST',{message:'修改知識庫檔案顯示名稱',tree:tr.sha,parents:[head.sha]})
+ await api('git/refs/heads/main','PATCH',{sha:c.sha,force:false})
+ base={sha:c.sha,tree:tr.sha};x.name=name
+ status('名稱已儲存，閱讀版重新整理後即可查看。')
+ }catch(e){status('請重新整理確認目錄。'+e.message);throw e}finally{busy=false}
+}
+function titleControl(el,x){
+ const button=document.createElement('button')
+ button.type='button';button.textContent='改名';el.append(button)
+ button.onclick=()=>{
+ if(busy||!editing)return
+ const children=Array.from(el.childNodes),ext=x.name.slice(x.name.lastIndexOf('.'))
+ const box=document.createElement('div')
+ box.style.cssText='display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%'
+ box.innerHTML='<input aria-label="檔案顯示名稱" style="flex:1;min-width:110px;width:100%;box-sizing:border-box"><b></b><button type="button" class="blue">儲存</button><button type="button">取消</button><small role="status" style="flex-basis:100%">只修改知識庫顯示名稱，原下載連結不變。</small>'
+ const [input,suffix,save,cancel,info]=box.children
+ suffix.textContent=ext;input.value=x.name.slice(0,-ext.length)
+ el.replaceChildren(box);input.focus();input.select()
+ cancel.onclick=()=>{el.replaceChildren(...children);button.focus()}
+ save.onclick=async()=>{
+ save.disabled=cancel.disabled=input.disabled=true
+ try{await saveTitle(x,input.value);children[0].textContent=x.name;cancel.onclick()}
+ catch(e){info.textContent=e.message;save.disabled=cancel.disabled=input.disabled=false;input.focus()}
+ }
+ input.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();e.stopPropagation();(e.key==='Enter'?save:cancel).click()}}
+ }
+}
 function controls(el,x){
-if(x){if(stageSets[x.i]){
+if(x){titleControl(el,x);if(stageSets[x.i]){
 const move=document.createElement('select');move.setAttribute('aria-label','移動 '+x.name)
 move.add(new Option(current===2?'移至主題…':'移至步驟…',''))
 stageSets[current].forEach((_,k)=>{if(k+1!==stage)move.add(new Option(stepLabel(k+1),k+1))})
