@@ -122,7 +122,7 @@ p.insertAdjacentHTML('beforeend','<div class="core"><strong>'+stepLabel(stage)+'
 }
 if(manage)manage(p)
 types.forEach((type,t)=>{let rows=db.filter(x=>x.i===i&&x.t===t&&stepOf(x)===stage);p.insertAdjacentHTML('beforeend','<h3>'+type+'　·　'+rows.length+'</h3>')
-if(editing&&stageSets[i]){const b=document.createElement('button');b.textContent='＋ 匯入';b.onclick=()=>{selected=t;$('category').selectedIndex=t;$('choose').click()};p.lastElementChild.append(b)}
+if(editing){const b=document.createElement('button');b.type='button';b.className='blue';b.textContent='＋ 匯入';b.setAttribute('aria-label','匯入'+type);b.onclick=()=>{if(busy)return;selected=t;$('category').selectedIndex=t;$('choose').click()};p.lastElementChild.append(b)}
 if(!rows.length)p.insertAdjacentHTML('beforeend','<small>尚無檔案</small>')
 rows.forEach(x=>{let r=document.createElement('article');r.innerHTML='<span></span><button class=blue>開啟檔案</button>';r.firstChild.textContent=x.name;r.lastChild.onclick=()=>view(x);if(x.release||(!editing&&!preview(x)))r.lastChild.textContent='下載檔案';if(manage)manage(r,x);p.append(r)})})
 p.insertAdjacentHTML('beforeend','<p><small>GitHub Releases 教材會下載至您的裝置，請用對應程式開啟。</small></p>')
